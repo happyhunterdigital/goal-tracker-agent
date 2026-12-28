@@ -9,7 +9,7 @@ async function req(path, options = {}) {
 }
 
 export const api = {
-  bootstrap: () => req('/bootstrap'),
+  bootstrap: (preview = false) => req(preview ? '/bootstrap?preview=1' : '/bootstrap'),
   getGoal: (id) => req(`/goals/${encodeURIComponent(id)}`),
   addGoal: (body) => req('/goals', { method: 'POST', body: JSON.stringify(body) }),
   updateGoal: (id, body) => req(`/goals/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(body) }),

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { api } from './api.js'
+import Dashboard from './Dashboard.jsx'
 
 const TODAY = new Date().toLocaleDateString('sv-SE')
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1UfgOmsfCLyeJc6TL1vlCsdK0erNCU3t-VrsXJIQRzKE/edit'
@@ -598,30 +599,38 @@ function Coach({ onClose }) {
 }
 
 export default function App() {
+  const [preview, setPreview] = useState(() => new URLSearchParams(window.location.search).get('preview') === '1')
   const [boot, setBoot] = useState(null)
-  const [tab, setTab] = useState('today')
+  const [tab, setTab] = useState('dashboard')
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
   const [busy, setBusy] = useState(false)
   const [modal, setModal] = useState(null)
   const [coachOpen, setCoachOpen] = useState(false)
 
-  const load = async () => {
+  const load = async (isPreview = preview) => {
     try {
-      setBoot(await api.bootstrap())
+      setBoot(await api.bootstrap(isPreview))
       setError('')
     } catch (err) {
       setError(err.message)
     }
   }
-  useEffect(() => { load() }, [])
+  useEffect(() => { load(preview) }, [])
+
+  const exitPreview = () => {
+    setPreview(false)
+    window.history.replaceState({}, '', window.location.pathname)
+    load(false)
+  }
 
   const flash = (msg) => { setToast(msg); window.setTimeout(() => setToast(''), 2800) }
   const act = async (fn, success = 'Saved') => {
+    if (preview) { flash('Exit preview to save changes'); return false }
     setBusy(true)
     try {
       await fn()
-      await load()
+      await load(preview)
       flash(success)
       return true
     } catch (err) {
@@ -630,6 +639,11 @@ export default function App() {
     } finally {
       setBusy(false)
     }
+  }
+  const go = (target) => {
+    if (target === 'exit-preview') { exitPreview(); return }
+    setTab(target)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   if (!boot) {
@@ -644,6 +658,36 @@ export default function App() {
   const activeCount = (boot.goals || []).filter((g) => g.status === 'active').length
   const doneCount = (boot.goals || []).filter((g) => g.status === 'done').length
 
+  if (tab === 'dashboard') {
+    return (
+      <>
+        {error && <div className="error" style={{ margin: 20, maxWidth: 1100, marginInline: 'auto' }}>{error}</div>}
+        <Dashboard
+          boot={boot}
+          preview={preview}
+          onRefresh={() => load(preview)}
+          onAction={(fn) => act(fn, 'Saved')}
+          onNav={go}
+          onAddGoal={() => preview ? flash('Exit preview to add a goal') : setModal({ mode: 'add' })}
+          onCoach={() => setCoachOpen(true)}
+        />
+        {modal && (
+          <GoalModal
+            goal={modal.goal}
+            busy={busy}
+            onClose={() => setModal(null)}
+            onSave={async (payload) => {
+              const ok = await act(() => api.addGoal(payload), 'Goal added')
+              if (ok) setModal(null)
+            }}
+          />
+        )}
+        {coachOpen && <Coach onClose={() => setCoachOpen(false)} />}
+        {toast && <div className="toast">{toast}</div>}
+      </>
+    )
+  }
+
   return (
     <div className="app">
       <header className="topbar">
@@ -654,6 +698,7 @@ export default function App() {
           <span className="brand-context">2027 Goal Strategy</span>
         </div>
         <div className="topbar-right">
+          <button className="btn sm ghost" onClick={() => go('dashboard')} type="button">Dashboard</button>
           <span className="sync"><i className={`dot ${boot.storage === 'sheets' ? '' : 'off'}`} />{boot.sheetTitle}</span>
           <a className="external" href={SHEET_URL} target="_blank" rel="noreferrer">Open Sheet</a>
           <button className={`btn sm ${coachOpen ? 'primary' : 'ghost'}`} onClick={() => setCoachOpen((v) => !v)} type="button">Coach</button>
@@ -664,8 +709,9 @@ export default function App() {
         <div>
           <div className="rail-label">Workspace</div>
           <div className="nav">
+            <button className="nav-item" onClick={() => go('dashboard')} type="button"><span>Home Dashboard</span></button>
             {NAV.map((n) => (
-              <button key={n.id} className={`nav-item ${tab === n.id ? 'active' : ''}`} onClick={() => setTab(n.id)} type="button">
+              <button key={n.id} className={`nav-item ${tab === n.id ? 'active' : ''}`} onClick={() => go(n.id)} type="button">
                 <span>{n.label}</span>
                 {n.id === 'goals' && <span className="count">{activeCount}</span>}
                 {n.id === 'review' && <span className="count">{(boot.weeklyReview.checkins || []).length}</span>}
@@ -684,6 +730,12 @@ export default function App() {
       </nav>
 
       <main className="main">
+        {preview && (
+          <div className="preview-banner" style={{ maxWidth: 900 }}>
+            <span>Sample preview. These goals are not saved to your Google Sheet.</span>
+            <button className="clone-link" type="button" onClick={exitPreview}>Use my real Sheet</button>
+          </div>
+        )}
         {error && <div className="error section" style={{ marginBottom: 24 }}>{error}</div>}
         {tab === 'today' && (
           <TodayView
@@ -696,7 +748,7 @@ export default function App() {
           <GoalsView
             boot={boot}
             busy={busy}
-            onRefresh={load}
+            onRefresh={() => load(preview)}
             onAdd={() => setModal({ mode: 'add' })}
             onEdit={(goal) => setModal({ mode: 'edit', goal })}
             onAction={(fn) => act(fn, 'Goal updated')}

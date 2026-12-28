@@ -298,5 +298,17 @@ class AgentImportTest(unittest.TestCase):
         self.assertEqual(len(root_agent.tools), len(tools.ALL_TOOLS))
 
 
+class PreviewFixtureTest(unittest.TestCase):
+    def test_preview_snapshot_shape(self) -> None:
+        from web.preview_data import preview_bootstrap
+
+        data = preview_bootstrap()
+        self.assertTrue(data["preview"])
+        self.assertEqual(len(data["goals"]), 3)
+        self.assertEqual(len(data["milestones"]), 4)
+        self.assertEqual(len(data["protocols"]), 10)
+        self.assertEqual(len(data["dailyPlan"]["goal"]["id"]), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

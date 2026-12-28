@@ -29,6 +29,7 @@ from goal_tracker import tools  # noqa: E402
 from goal_tracker.agent import root_agent  # noqa: E402
 from goal_tracker.storage import get_store  # noqa: E402
 from goal_tracker.tracker import Tracker  # noqa: E402
+from web.preview_data import preview_bootstrap  # noqa: E402
 
 DIST = Path(__file__).resolve().parent / "dist"
 
@@ -55,13 +56,16 @@ def _unwrap(payload: dict) -> dict:
 
 
 @app.get("/api/bootstrap")
-def bootstrap() -> dict:
+def bootstrap(preview: bool = False) -> dict:
+    if preview:
+        return preview_bootstrap()
     store = get_store()
     sheet_title = (
         getattr(getattr(store, "spreadsheet", None), "title", None)
         or "Local JSON"
     )
-    tracker = Tracker(SnapshotStore(store.read()))
+    db = store.read()
+    tracker = Tracker(SnapshotStore(db))
     return {
         "storage": "sheets" if hasattr(store, "spreadsheet") else "json",
         "sheetTitle": sheet_title,
@@ -69,6 +73,7 @@ def bootstrap() -> dict:
         "dailyPlan": tracker.daily_plan(),
         "weeklyReview": tracker.weekly_review(),
         "goals": tracker.list_goals(status="all"),
+        "milestones": db["milestones"],
         "protocols": tracker.protocol_guide(),
     }
 
