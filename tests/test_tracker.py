@@ -43,6 +43,13 @@ class FakeSpreadsheet:
     def __init__(self) -> None:
         self.sheets: dict[str, FakeWorksheet] = {}
 
+    def values_batch_get(self, ranges: list[str]) -> dict[str, object]:
+        value_ranges: list[dict[str, object]] = []
+        for rng in ranges:
+            tab = rng.split("!")[0].strip("'")
+            value_ranges.append({"range": rng, "values": self.sheets[tab].values})
+        return {"valueRanges": value_ranges}
+
     def worksheet(self, title: str) -> FakeWorksheet:
         if title not in self.sheets:
             raise KeyError(title)

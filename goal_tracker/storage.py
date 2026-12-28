@@ -124,6 +124,8 @@ class SheetsStore:
         cred_file = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "").strip()
         cred_json = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip()
         if cred_file:
+            if not Path(cred_file).is_absolute():
+                cred_file = str((PROJECT_ROOT / cred_file).resolve())
             creds = Credentials.from_service_account_file(cred_file, scopes=scopes)
         elif cred_json:
             creds = Credentials.from_service_account_info(json.loads(cred_json), scopes=scopes)
@@ -153,16 +155,25 @@ class SheetsStore:
 
     def read(self) -> dict[str, list[dict[str, Any]]]:
         db = empty_db()
-        for tab, key, headers in (
+        specs = (
             ("Goals", "goals", GOAL_FIELDS),
             ("Milestones", "milestones", MILESTONE_FIELDS),
             ("Checkins", "checkins", CHECKIN_FIELDS),
-        ):
-            ws = self._ws(tab)
-            rows = ws.get_all_values()
+        )
+        # Ensure tabs/headers exist (cached after the first call on this store).
+        for tab, _, _ in specs:
+            if tab not in self._worksheets:
+                self._ws(tab)
+
+        from gspread.utils import rowcol_to_a1
+
+        ranges = [f"{tab}!A1:{rowcol_to_a1(1000, len(headers))}" for tab, _, headers in specs]
+        responses = self.spreadsheet.values_batch_get(ranges)["valueRanges"]
+        for (_, key, headers), response in zip(specs, responses):
+            rows = response.get("values") or []
             records: list[dict[str, Any]] = []
             for row in rows[1:]:
-                if not any(cell.strip() for cell in row):
+                if not any(str(cell).strip() for cell in row):
                     continue
                 record: dict[str, Any] = {}
                 for idx, field in enumerate(headers):
@@ -192,14 +203,37 @@ class SheetsStore:
             ws.update(values)
 
 
+_STORE_CACHE: dict[tuple[str, ...], Any] = {}
+
+
 def get_store() -> Any:
-    """Pick the storage backend from the environment (Sheets if configured)."""
+    """Pick the storage backend from the environment (Sheets if configured).
+
+    Cached by configuration so repeated tool calls reuse one authorised gspread
+    client instead of re-exchanging the service-account JWT every time.
+    """
     backend = os.getenv("GOAL_TRACKER_BACKEND", "").strip().lower()
     sheet_id = os.getenv("GOAL_TRACKER_SHEET_ID", "").strip()
-    if backend == "sheets" or (not backend and sheet_id):
-        return SheetsStore.from_env()
-    if backend in ("", "json"):
-        return JsonStore()
-    raise ValueError(
-        f"Unknown GOAL_TRACKER_BACKEND={backend!r}. Use 'sheets' or 'json'."
+    cred_file = os.getenv("GOOGLE_SERVICE_ACCOUNT_FILE", "").strip()
+    if cred_file and not Path(cred_file).is_absolute():
+        cred_file = str((PROJECT_ROOT / cred_file).resolve())
+    key = (
+        backend,
+        sheet_id,
+        cred_file,
+        os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON", "").strip(),
+        os.getenv("GOAL_TRACKER_JSON_PATH", "").strip(),
     )
+    cached = _STORE_CACHE.get(key)
+    if cached is not None:
+        return cached
+    if backend == "sheets" or (not backend and sheet_id):
+        store = SheetsStore.from_env()
+    elif backend in ("", "json"):
+        store = JsonStore()
+    else:
+        raise ValueError(
+            f"Unknown GOAL_TRACKER_BACKEND={backend!r}. Use 'sheets' or 'json'."
+        )
+    _STORE_CACHE[key] = store
+    return store

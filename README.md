@@ -100,13 +100,49 @@ gcloud iam service-accounts create goal-tracker --display-name="Goal Tracker Age
 gcloud iam service-accounts keys create service-account.json --iam-account=goal-tracker@<PROJECT_ID>.iam.gserviceaccount.com --project <PROJECT_ID>
 ```
 
-## Run
+## Run the branded app (recommended)
 
 From `C:\Users\CORE i5\Documents\Default Project\goal-tracker-agent`:
 
 ```powershell
-# Web UI (recommended) - open http://127.0.0.1:8000 and pick "goal_tracker"
-.\.venv\Scripts\python.exe -m google.adk.cli web
+# Serves the HHD-branded UI + REST API + ADK Coach at http://127.0.0.1:8000
+.\.venv\Scripts\python.exe -m uvicorn web.server:app --host 127.0.0.1 --port 8000
+```
+
+`web/` is a React + Vite app with a FastAPI backend (`web/server.py`) that calls the same
+`goal_tracker.tools` used by the ADK agent, plus `/api/chat` running the ADK `Runner`.
+The built bundle is committed in `web/dist`, so no npm step is needed to run it.
+
+### Design research and source of truth
+- `graphic-designer` skill: brand truth first. Read
+  `content-engine/assets/brand/design-system.md` and `design-tokens.json` (HHD's canonical
+  design system), plus `content-engine/brands/registry.json` and `smart-marketing.json`.
+- Tokens applied verbatim: ink `#0B0B0F`, panels `#18181B` / `#121215`, hairline `#27272A`,
+  amber accent `#EAB308` (<10% of each view), text `#FAFAFA` / `#A1A1AA`,
+  Sora / Inter / JetBrains Mono, 4px spacing scale, contrast >= 4.5:1.
+- Real logo self-hosted from `content-engine/assets/brand/happyhunterdigital_logo.jpg`
+  (never a placeholder or typed monogram). Fonts self-hosted in `web/public/fonts/`.
+  Zero external requests, zero third-party scripts, so consent gating is clean by design.
+- `astryx` skill: ran `astryx build "<goal dashboard>"`; closest template is
+  `dashboard-progress` (completion, dated bars, progress table, at-risk list). HHD's own
+  design system wins over the generic Astryx theme, so the layout uses that structure with
+  HHD tokens and the 2027 field-guide voice (observe, state, move; no emojis).
+- Views: Today (daily protocol, protected focus, recovery, check-in), Goals (CRUD,
+  milestones, detail), Weekly review (scorecard, stalled/overdue, identity evidence,
+  protocol prompts), The 10 protocols, and a Coach chat drawer wired to the ADK agent.
+
+To rebuild the frontend after editing `web/src`:
+```powershell
+cd web
+npm install   # once
+npm run build
+```
+
+## ADK developer UI / CLI (optional)
+
+```powershell
+# Google's stock ADK Dev UI (unbranded) - open http://127.0.0.1:8765 and pick "goal_tracker"
+.\.venv\Scripts\python.exe -m google.adk.cli web --port 8765
 
 # CLI one-shot
 .\.venv\Scripts\python.exe -m google.adk.cli run goal_tracker "What should I do today?"
