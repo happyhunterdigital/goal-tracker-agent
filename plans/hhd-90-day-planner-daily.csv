@@ -1,63 +1,66 @@
-﻿Date,Week,Marketing today,Also today,Contacts (12),Conversations,Done
-Mon 11 Jan,1,Post: a client result,Raise the retainer with Triple 4,,,FALSE
-Tue 12 Jan,1,Update Google Business Profile,List 30 names,,,FALSE
-Wed 13 Jan,1,Post: a common mistake,List 40 names,,,FALSE
-Thu 14 Jan,1,WhatsApp Status: a quick tip,List 40 names,,,FALSE
-Fri 15 Jan,1,Post: free health check offer,"List 40 names; Friday review",,,FALSE
-Mon 18 Jan,2,Post: a client result,Ask to use the Triple 4 case study,,,FALSE
-Tue 19 Jan,2,Update Google Business Profile,Draft Triple 4 case study,,,FALSE
-Wed 20 Jan,2,Post: a common mistake,Ask to use the Profuse case study,,,FALSE
-Thu 21 Jan,2,WhatsApp Status: a quick tip,Publish 2 case studies,,,FALSE
-Fri 22 Jan,2,Post: free health check offer,Friday review,,,FALSE
-Mon 25 Jan,3,Post: a client result,Book 3 free health checks,,,FALSE
-Tue 26 Jan,3,Answer a customer question on your blog,Run health checks,,,FALSE
-Wed 27 Jan,3,Post: a common mistake,"Offer the R3,950 audit",,,FALSE
-Thu 28 Jan,3,WhatsApp Status: a quick tip,Follow up health checks,,,FALSE
-Fri 29 Jan,3,Post: free health check offer,Friday review,,,FALSE
-Mon 1 Feb,4,Post: a client result,Book 3 free health checks,,,FALSE
-Tue 2 Feb,4,Update Google Business Profile,Run health checks,,,FALSE
-Wed 3 Feb,4,Post: a common mistake,Send audit proposals,,,FALSE
-Thu 4 Feb,4,WhatsApp Status: a quick tip,Follow up proposals,,,FALSE
-Fri 5 Feb,4,Post: free health check offer,Friday review,,,FALSE
-Mon 8 Feb,5,Post: a client result,Deliver the audit,,,FALSE
-Tue 9 Feb,5,Answer a customer question on your blog,Offer a retainer to audit buyer,,,FALSE
-Wed 10 Feb,5,Post: a common mistake,Month 1 review,,,FALSE
-Thu 11 Feb,5,WhatsApp Status: a quick tip,Ask buyers for 2 referrals,,,FALSE
-Fri 12 Feb,5,Post: free health check offer,Friday review,,,FALSE
-Mon 15 Feb,6,Post: a client result,Send 2 retainer proposals,,,FALSE
-Tue 16 Feb,6,Update Google Business Profile,Run health checks,,,FALSE
-Wed 17 Feb,6,Post: a common mistake,Follow up proposals,,,FALSE
-Thu 18 Feb,6,WhatsApp Status: a quick tip,Ask for referrals,,,FALSE
-Fri 19 Feb,6,Post: free health check offer,"Friday review; check 2 retainer proposals are out",,,FALSE
-Mon 22 Feb,7,Post: a client result,Send proposals,,,FALSE
-Tue 23 Feb,7,Answer a customer question on your blog,Run health checks,,,FALSE
-Wed 24 Feb,7,Post: a common mistake,Follow up proposals,,,FALSE
-Thu 25 Feb,7,WhatsApp Status: a quick tip,Onboard new clients,,,FALSE
-Fri 26 Feb,7,Post: free health check offer,Friday review,,,FALSE
-Mon 1 Mar,8,Post: a client result,Send client reports,,,FALSE
-Tue 2 Mar,8,Update Google Business Profile,Ask happy clients for a Google review,,,FALSE
-Wed 3 Mar,8,Post: a common mistake,Follow up proposals,,,FALSE
-Thu 4 Mar,8,WhatsApp Status: a quick tip,Ask for referrals,,,FALSE
-Fri 5 Mar,8,Post: free health check offer,Friday review,,,FALSE
-Mon 8 Mar,9,Post: a client result,Write a new case study,,,FALSE
-Tue 9 Mar,9,Answer a customer question on your blog,Send proposals,,,FALSE
-Wed 10 Mar,9,Post: a common mistake,Month 2 review,,,FALSE
-Thu 11 Mar,9,WhatsApp Status: a quick tip,Follow up proposals,,,FALSE
-Fri 12 Mar,9,Post: free health check offer,Friday review,,,FALSE
-Mon 15 Mar,10,Post: a client result,Close open retainer proposals,,,FALSE
-Tue 16 Mar,10,Update Google Business Profile,Run health checks,,,FALSE
-Wed 17 Mar,10,Post: a common mistake,Follow up proposals,,,FALSE
-Thu 18 Mar,10,WhatsApp Status: a quick tip,Ask for referrals,,,FALSE
-Fri 19 Mar,10,Post: free health check offer,Friday review,,,FALSE
-Tue 23 Mar,11,Post: a client result,Send proposals,,,FALSE
-Wed 24 Mar,11,Post: a common mistake,Follow up proposals,,,FALSE
-Thu 25 Mar,11,Post: free health check offer,Weekly review,,,FALSE
-Tue 30 Mar,12,Post: a client result,Send client reports,,,FALSE
-Wed 31 Mar,12,Post: a common mistake,Close open proposals,,,FALSE
-Thu 1 Apr,12,WhatsApp Status: a quick tip,Ask for referrals,,,FALSE
-Fri 2 Apr,12,Post: free health check offer,Friday review,,,FALSE
-Mon 5 Apr,13,Post: a client result,Close open proposals,,,FALSE
-Tue 6 Apr,13,Update Google Business Profile,Follow up unpaid invoices,,,FALSE
-Wed 7 Apr,13,Post: a common mistake,Set the marketing budget (10%),,,FALSE
-Thu 8 Apr,13,WhatsApp Status: a quick tip,Draft the next 90 days,,,FALSE
-Fri 9 Apr,13,Post: free health check offer,90-day review,,,FALSE
+﻿Date,Week,Marketing today,Also today,Contacts (12),Conversations,Channel,Next_Step_Due,Done
+Mon 11 Jan,1,Post: a client result,Raise the retainer with Triple 4,,,,,FALSE
+Tue 12 Jan,1,Update Google Business Profile,List 30 names,,,,,FALSE
+Wed 13 Jan,1,Post: a common mistake,List 40 names,,,,,FALSE
+Thu 14 Jan,1,WhatsApp Status: a quick tip,List 40 names,,,,,FALSE
+Fri 15 Jan,1,Post: free health check offer,List 40 names; Friday review,,,,,FALSE
+Mon 18 Jan,2,Post: a client result,Ask to use the Triple 4 case study,,,,,FALSE
+Tue 19 Jan,2,Update Google Business Profile,Draft Triple 4 case study,,,,,FALSE
+Wed 20 Jan,2,Post: a common mistake,Ask to use the Profuse case study,,,,,FALSE
+Thu 21 Jan,2,WhatsApp Status: a quick tip,Publish 2 case studies,,,,,FALSE
+Fri 22 Jan,2,Post: free health check offer,Friday review,,,,,FALSE
+Mon 25 Jan,3,Post: a client result,Book 3 free health checks,,,,,FALSE
+Tue 26 Jan,3,Answer a customer question on your blog,Run health checks,,,,,FALSE
+Wed 27 Jan,3,Post: a common mistake,"Offer the R3,950 audit",,,,,FALSE
+Thu 28 Jan,3,WhatsApp Status: a quick tip,Follow up health checks,,,,,FALSE
+Fri 29 Jan,3,Post: free health check offer,Friday review,,,,,FALSE
+Mon 1 Feb,4,Post: a client result,Book 3 free health checks,,,,,FALSE
+Tue 2 Feb,4,Update Google Business Profile,Run health checks,,,,,FALSE
+Wed 3 Feb,4,Post: a common mistake,Send audit proposals,,,,,FALSE
+Thu 4 Feb,4,WhatsApp Status: a quick tip,Follow up proposals,,,,,FALSE
+Fri 5 Feb,4,Post: free health check offer,Friday review,,,,,FALSE
+Mon 8 Feb,5,Post: a client result,Deliver the audit,,,,,FALSE
+Tue 9 Feb,5,Answer a customer question on your blog,Offer a retainer to audit buyer,,,,,FALSE
+Wed 10 Feb,5,Post: a common mistake,Month 1 review,,,,,FALSE
+Thu 11 Feb,5,WhatsApp Status: a quick tip,Ask buyers for 2 referrals,,,,,FALSE
+Fri 12 Feb,5,Post: free health check offer,Friday review,,,,,FALSE
+Mon 15 Feb,6,Post: a client result,Send 2 retainer proposals,,,,,FALSE
+Tue 16 Feb,6,Update Google Business Profile,Run health checks,,,,,FALSE
+Wed 17 Feb,6,Post: a common mistake,Follow up proposals,,,,,FALSE
+Thu 18 Feb,6,WhatsApp Status: a quick tip,Ask for referrals,,,,,FALSE
+Fri 19 Feb,6,Post: free health check offer,Friday review; check 2 retainer proposals are out,,,,,FALSE
+Mon 22 Feb,7,Post: a client result,Send proposals,,,,,FALSE
+Tue 23 Feb,7,Answer a customer question on your blog,Run health checks,,,,,FALSE
+Wed 24 Feb,7,Post: a common mistake,Follow up proposals,,,,,FALSE
+Thu 25 Feb,7,WhatsApp Status: a quick tip,Onboard new clients,,,,,FALSE
+Fri 26 Feb,7,Post: free health check offer,Friday review,,,,,FALSE
+Mon 1 Mar,8,Post: a client result,Send client reports,,,,,FALSE
+Tue 2 Mar,8,Update Google Business Profile,Ask happy clients for a Google review,,,,,FALSE
+Wed 3 Mar,8,Post: a common mistake,Follow up proposals,,,,,FALSE
+Thu 4 Mar,8,WhatsApp Status: a quick tip,Ask for referrals,,,,,FALSE
+Fri 5 Mar,8,Post: free health check offer,Friday review,,,,,FALSE
+Mon 8 Mar,9,Post: a client result,Write a new case study,,,,,FALSE
+Tue 9 Mar,9,Answer a customer question on your blog,Send proposals,,,,,FALSE
+Wed 10 Mar,9,Post: a common mistake,Month 2 review,,,,,FALSE
+Thu 11 Mar,9,WhatsApp Status: a quick tip,Follow up proposals,,,,,FALSE
+Fri 12 Mar,9,Post: free health check offer,Friday review,,,,,FALSE
+Mon 15 Mar,10,Post: a client result,Close open retainer proposals,,,,,FALSE
+Tue 16 Mar,10,Update Google Business Profile,Run health checks,,,,,FALSE
+Wed 17 Mar,10,Post: a common mistake,Follow up proposals,,,,,FALSE
+Thu 18 Mar,10,WhatsApp Status: a quick tip,Ask for referrals,,,,,FALSE
+Fri 19 Mar,10,Post: free health check offer,Friday review,,,,,FALSE
+Sat 20 Mar,Buffer 1,No post (buffer day),Buffer day 1 of 3: 12 catch-up contacts (covers the Week 11-12 holiday gap),,,,,FALSE
+Tue 23 Mar,11,Post: a client result,Send proposals; Week 11 target: 36 contacts (3 working days - Mon 22 Mar public holiday),,,,,FALSE
+Wed 24 Mar,11,Post: a common mistake,Follow up proposals,,,,,FALSE
+Thu 25 Mar,11,Post: free health check offer,Weekly review,,,,,FALSE
+Sat 27 Mar,Buffer 2,No post (buffer day),Buffer day 2 of 3: 12 catch-up contacts (covers the Week 11-12 holiday gap),,,,,FALSE
+Tue 30 Mar,12,Post: a client result,"Send client reports; Week 12 target: 48 contacts (4 working days - Good Friday 26 Mar, Family Day 29 Mar)",,,,,FALSE
+Wed 31 Mar,12,Post: a common mistake,Close open proposals,,,,,FALSE
+Thu 1 Apr,12,WhatsApp Status: a quick tip,Ask for referrals,,,,,FALSE
+Fri 2 Apr,12,Post: free health check offer,Friday review,,,,,FALSE
+Sat 3 Apr,Buffer 3,No post (buffer day),Buffer day 3 of 3: 12 catch-up contacts (covers the Week 11-12 holiday gap),,,,,FALSE
+Mon 5 Apr,13,Post: a client result,Close open proposals,,,,,FALSE
+Tue 6 Apr,13,Update Google Business Profile,Follow up unpaid invoices,,,,,FALSE
+Wed 7 Apr,13,Post: a common mistake,Set the marketing budget (10%),,,,,FALSE
+Thu 8 Apr,13,WhatsApp Status: a quick tip,Draft the next 90 days,,,,,FALSE
+Fri 9 Apr,13,Post: free health check offer,90-day review,,,,,FALSE

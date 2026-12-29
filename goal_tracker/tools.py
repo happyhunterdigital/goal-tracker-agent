@@ -146,6 +146,21 @@ def complete_milestone(milestone_id: str, done: bool = True) -> dict[str, Any]:
     )
 
 
+def update_milestone(
+    milestone_id: str,
+    title: str | None = None,
+    due_date: str | None = None,
+    order: int | None = None,
+) -> dict[str, Any]:
+    """Edit a milestone's title, due date (YYYY-MM-DD) and/or order. Only pass what changes."""
+    return _run(
+        "update_milestone",
+        lambda: Tracker().update_milestone(
+            milestone_id, title=title, due_date=due_date, order=order
+        ),
+    )
+
+
 def delete_milestone(milestone_id: str) -> dict[str, Any]:
     """Permanently delete a milestone. Confirm with the user first."""
     return _run("delete_milestone", lambda: Tracker().delete_milestone(milestone_id))
@@ -225,6 +240,7 @@ ALL_TOOLS = [
     complete_goal,
     archive_goal,
     add_milestone,
+    update_milestone,
     complete_milestone,
     delete_milestone,
     log_checkin,

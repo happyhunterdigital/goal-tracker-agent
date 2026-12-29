@@ -295,6 +295,31 @@ class Tracker:
         self._write(db)
         return milestone
 
+    def update_milestone(
+        self,
+        milestone_id: str,
+        title: str | None = None,
+        due_date: str | None = None,
+        order: int | None = None,
+    ) -> dict[str, Any]:
+        """Edit a milestone's title, due date and/or display order."""
+        db = self._read()
+        milestone = _find(db["milestones"], milestone_id, "Milestone")
+        if title is not None:
+            title = _clean(title)
+            if not title:
+                raise ValueError("title is required.")
+            milestone["title"] = title
+        if due_date is not None:
+            milestone["due_date"] = _parse_date(due_date, "due_date")
+        if order is not None:
+            try:
+                milestone["order"] = int(order)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("order must be an integer.") from exc
+        self._write(db)
+        return milestone
+
     def delete_milestone(self, milestone_id: str) -> dict[str, Any]:
         db = self._read()
         milestone = _find(db["milestones"], milestone_id, "Milestone")

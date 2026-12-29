@@ -206,6 +206,21 @@ class TrackerTestCase(unittest.TestCase):
         self.assertTrue(any(o["id"] == goal["id"] for o in review["overdue"]))
         self.assertTrue(len(review["protocol_prompts"]) >= 5)
 
+    def test_update_milestone(self) -> None:
+        goal = self._goal()
+        milestone = self.tracker.add_milestone(goal["id"], "Old title", "2027-01-15")
+        updated = self.tracker.update_milestone(
+            milestone["id"], title="New title", due_date="2027-01-22", order=3
+        )
+        self.assertEqual(updated["title"], "New title")
+        self.assertEqual(updated["due_date"], "2027-01-22")
+        self.assertEqual(updated["order"], 3)
+        self.assertEqual(updated["status"], "todo")
+        with self.assertRaises(ValueError):
+            self.tracker.update_milestone(milestone["id"], title="  ")
+        with self.assertRaises(ValueError):
+            self.tracker.update_milestone(milestone["id"], due_date="not-a-date")
+
     def test_protocol_guide(self) -> None:
         all_protocols = self.tracker.protocol_guide()
         self.assertEqual(len(all_protocols), 10)
@@ -285,6 +300,10 @@ class ToolsTestCase(unittest.TestCase):
         self.assertEqual(len(listed["result"]), 1)
         ms = tools.add_milestone(gid, "First step")
         self.assertTrue(ms["ok"])
+        edited = tools.update_milestone(ms["result"]["id"], title="First real step", due_date="2027-01-15")
+        self.assertTrue(edited["ok"])
+        self.assertEqual(edited["result"]["title"], "First real step")
+        self.assertEqual(edited["result"]["due_date"], "2027-01-15")
         checkin = tools.log_checkin(did_today="Did the work", goal_id=gid, progress_after=30)
         self.assertTrue(checkin["ok"])
         plan = tools.daily_plan()
@@ -336,12 +355,33 @@ class PlanLoaderTest(unittest.TestCase):
             "780 contacts in 13 weeks",
         ])
         all_milestones = [m for g in PLAN["goals"] for m in g["milestones"]]
-        self.assertEqual(len(all_milestones), 22)
-        self.assertEqual(len({m["title"] for m in all_milestones}), 22)
+        self.assertEqual(
+            [len(g["milestones"]) for g in PLAN["goals"]], [16, 3, 4]
+        )
+        self.assertEqual(len(all_milestones), 23)
+        self.assertEqual(len({m["title"] for m in all_milestones}), 23)
         for milestone in all_milestones:
             date.fromisoformat(milestone["due_date"])  # must be a real date
         self.assertIn("R50,000", PLAN["goals"][0]["outcome"])
         self.assertEqual(PLAN["goals"][0]["why"], "")  # owner writes their own reason
+
+        # Revision 2 fixes are in the plan text.
+        g1_notes = PLAN["goals"][0]["notes"]
+        self.assertIn("R106,490", g1_notes)
+        self.assertIn("R95,000", g1_notes)
+        self.assertIn("R34,380 planned =", g1_notes)
+        self.assertIn("R53,510 planned =", g1_notes)
+        for price in ("R3,950", "R8,500", "R2,730", "R6,500", "R5,950", "R3,375"):
+            self.assertIn(price, g1_notes)
+        self.assertIn("WEEK 1 GATE", g1_notes)
+        self.assertIn("12-16 delivery", g1_notes)
+        self.assertIn("Weeks 3-4", g1_notes)
+        self.assertIn("Tue/Thu (route days)", g1_notes)
+        g3_notes = PLAN["goals"][2]["notes"]
+        self.assertIn("Week 11 = 36", g3_notes)
+        self.assertIn("Week 12 = 48", g3_notes)
+        self.assertIn("Sat 20 Mar, Sat 27 Mar, Sat 3 Apr", g3_notes)
+        self.assertIn("Next_Step_Due", g3_notes)
 
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -353,17 +393,121 @@ class PlanLoaderTest(unittest.TestCase):
 
         first = apply_plan(store, PLAN)
         self.assertEqual([g["id"] for g in first["addedGoals"]], ["G001", "G002", "G003"])
-        self.assertEqual(len(first["addedGoals"][0]["milestones"]), 16)
-        self.assertEqual(first["milestoneCount"], 22)
-        self.assertEqual(first["skippedGoals"], [])
+        self.assertEqual(first["milestoneCount"], 23)
+        self.assertEqual(first["milestonesAdded"], 23)
+        self.assertEqual(first["milestonesUpdated"], 0)
+        self.assertEqual(first["updatedGoals"], [])
 
         second = apply_plan(store, PLAN)
         self.assertEqual(second["addedGoals"], [])
-        self.assertEqual(len(second["skippedGoals"]), 3)
-        self.assertEqual(second["milestoneCount"], 22)
+        self.assertEqual(len(second["updatedGoals"]), 3)
+        self.assertTrue(all(g["changedFields"] == [] for g in second["updatedGoals"]))
+        self.assertEqual(second["milestonesAdded"], 0)
+        self.assertEqual(second["milestonesUpdated"], 0)
+        self.assertEqual(second["milestoneCount"], 23)
         db = store.read()
         self.assertTrue(all(g["notes"] for g in db["goals"]))
         self.assertEqual(db["goals"][0]["priority"], "P1")
+        # Milestones are ordered by due date.
+        g3_ms = sorted(
+            [m for m in db["milestones"] if m["goal_id"] == "G003"],
+            key=lambda m: m["order"],
+        )
+        self.assertEqual([m["due_date"] for m in g3_ms], [
+            "2027-02-05", "2027-03-05", "2027-04-03", "2027-04-09",
+        ])
+
+    def test_sync_updates_existing_goals_without_touching_why_or_identity(self) -> None:
+        import copy
+
+        from scripts.load_90_day_plan import PLAN, apply_plan
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        store = JsonStore(Path(tmp.name) / "plan.json")
+        apply_plan(store, PLAN)
+
+        tracker = Tracker(store)
+        tracker.update_goal("G001", why="My own reason", identity="I am a builder")
+        first_ms = tracker.get_goal("G001")["milestones"][0]
+        tracker.complete_milestone(first_ms["id"], True)
+
+        # Simulate an older revision: G002's first milestone at the old title/date and
+        # G003 missing its buffer-day milestone.
+        revised = copy.deepcopy(PLAN)
+        tracker.update_milestone(
+            tracker.get_goal("G002")["milestones"][0]["id"],
+            title="Triple 4 retainer: old wording",
+            due_date="2027-02-10",
+        )
+        g3_buffer = next(
+            m for m in tracker.get_goal("G003")["milestones"] if "Buffer days" in m["title"]
+        )
+        tracker.delete_milestone(g3_buffer["id"])
+        revised["goals"][0]["notes"] = PLAN["goals"][0]["notes"] + "\n\nExtra note v3."
+
+        summary = apply_plan(store, revised)
+        self.assertEqual(summary["addedGoals"], [])
+        self.assertEqual(summary["milestoneCount"], 23)
+        self.assertEqual(summary["milestonesAdded"], 1)
+        self.assertEqual(summary["milestonesUpdated"], 1)  # G002's gate restored
+
+        goal = tracker.get_goal("G001")
+        self.assertEqual(goal["goal"]["why"], "My own reason")
+        self.assertEqual(goal["goal"]["identity"], "I am a builder")
+        self.assertTrue(goal["goal"]["notes"].endswith("Extra note v3."))
+        self.assertEqual(goal["milestones"][0]["status"], "done")  # completion kept
+        g2 = tracker.get_goal("G002")
+        self.assertEqual(len(g2["milestones"]), 3)
+        self.assertEqual(g2["milestones"][0]["due_date"], "2027-01-15")
+        self.assertIn("Week 1 gate", g2["milestones"][0]["title"])
+        g3 = tracker.get_goal("G003")
+        self.assertEqual([m["due_date"] for m in g3["milestones"]], [
+            "2027-02-05", "2027-03-05", "2027-04-03", "2027-04-09",
+        ])
+
+
+class DailyPlannerCsvTest(unittest.TestCase):
+    def test_csv_columns_holiday_weeks_and_buffer_days(self) -> None:
+        import csv
+
+        csv_path = Path(__file__).resolve().parent.parent / "plans" / "hhd-90-day-planner-daily.csv"
+        with csv_path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.reader(handle))
+        header = rows[0]
+        self.assertEqual(
+            header,
+            [
+                "Date",
+                "Week",
+                "Marketing today",
+                "Also today",
+                "Contacts (12)",
+                "Conversations",
+                "Channel",
+                "Next_Step_Due",
+                "Done",
+            ],
+        )
+        data = rows[1:]
+        self.assertTrue(all(len(r) == len(header) for r in data))
+        self.assertTrue(all(r[header.index("Done")] == "FALSE" for r in data))
+        records = [dict(zip(header, row)) for row in data]
+        weeks: dict[str, list[dict[str, str]]] = {}
+        for record in records:
+            weeks.setdefault(record["Week"], []).append(record)
+        self.assertEqual(len(weeks["11"]), 3)  # Tue 23 - Thu 25 Mar
+        self.assertEqual(len(weeks["12"]), 4)  # Tue 30 Mar - Fri 2 Apr
+        self.assertIn("36 contacts", weeks["11"][0]["Also today"])
+        self.assertIn("48 contacts", weeks["12"][0]["Also today"])
+        self.assertIn("public holiday", weeks["11"][0]["Also today"])
+        buffers = [r for r in records if "Buffer day" in r["Also today"]]
+        self.assertEqual([b["Date"] for b in buffers], ["Sat 20 Mar", "Sat 27 Mar", "Sat 3 Apr"])
+        self.assertTrue(all("12 catch-up contacts" in b["Also today"] for b in buffers))
+        self.assertEqual(len(data), 65)  # 62 working days + 3 buffer days
+        # New lead-quality columns are present and empty for daily logging.
+        self.assertEqual(header[-3:], ["Channel", "Next_Step_Due", "Done"])
+        self.assertTrue(all(r["Channel"] == "" and r["Next_Step_Due"] == "" for r in records))
 
 
 if __name__ == "__main__":

@@ -9,29 +9,73 @@ Run it locally as a chat agent (ADK Web UI or CLI). It reads/writes a Google She
 (Goals / Milestones / Checkins tabs) and falls back to a local `data/goals.json` until
 Sheets credentials are supplied.
 
-## Loaded plan: HHD 90-Day Plan to R50,000 a Month (11 Jan - 10 Apr 2027)
+## Loaded plan: HHD 90-Day Plan to R50,000 a Month (Revision 2, 11 Jan - 10 Apr 2027)
 
-The plan from `plans/hhd-90-day-plan-2027.pdf` (prepared for Thabo Motsumi, 29 Dec 2026)
-and the daily planner `plans/hhd-90-day-planner-daily.csv` are loaded into the Sheet:
+The plan prepared for Thabo Motsumi (29 Dec 2026) is loaded in Revision 2:
+`plans/hhd-90-day-plan-2027.pdf` is the original 4-page plan;
+`plans/hhd-90-day-plan-2027-rev2.pdf` (5 pages, rendered from
+`plans/hhd-90-day-plan-2027-rev2.html` with the HHD brand fonts) applies six
+scaling fixes:
+
+1. Months 1-3 shown as **R106,490 planned vs R95,000 floor**, with a pricing key
+   (audit R3,950; online store R8,500; WhatsApp bot R2,730 planning price*;
+   WhatsApp full R6,500/mo; AI Answers R5,950/mo; Google Business Growth
+   R3,950/mo; Triple 4 £300/mo = R6,750; £150 fallback = R3,375) and line-by-line
+   Month 2 (R34,380) and Month 3 (R53,510) arithmetic.
+2. Holiday weeks marked explicitly: **Week 11 = 36 contacts** (3 working days),
+   **Week 12 = 48 contacts** (4 working days), not 60. Three Saturday buffer days
+   (Sat 20 Mar, Sat 27 Mar, Sat 3 Apr, 12 each) keep the 780 total:
+   62 working days x 12 = 744 + 36 = 780.
+3. Morning sales block batched: **Tue/Thu in-person route days**,
+   **Mon/Wed/Fri WhatsApp/phone/referral follow-ups**, 13:00-15:00 protected for
+   calls and proposals.
+4. Delivery capacity protected: **delivery 12-16 hrs/week** (up from 8) for 2
+   online stores + 3 WhatsApp bots in 60 days; partner projects capped at 0-4 hrs
+   from delivery slack; scope boundaries on every custom build quote; pause new
+   build sales if delivery exceeds 16 hrs/week for 2 weeks.
+5. Daily planner CSV adds **`Channel`** and **`Next_Step_Due`** columns
+   (every open proposal gets a follow-up within 2 days).
+6. **Triple 4 fallback gated in Week 1** (decide by Fri 15 Jan): confirm the £350
+   balance schedule and pitch the £300/month retainer; if Triple 4 takes the £150
+   site-care fallback, trigger one extra R3,950 audit in the Weeks 3-4 health-check
+   cycle immediately rather than waiting for Month 3.
+
+\* The R2,730 bot price is the figure the plan's totals imply; the public
+catalogue WhatsApp Bot Setup is from R4,950. At R4,950 Month 2 becomes R36,600
+and Month 3 becomes R57,950 (Months 1-3 = R113,150). Confirm the quote before
+selling. Both the PDF (page 5) and the Sheet notes flag this assumption.
+
+`plans/hhd-90-day-planner-daily.csv` is upgraded to 65 rows (62 working days +
+3 buffer days) and 9 columns: `Date, Week, Marketing today, Also today,
+Contacts (12), Conversations, Channel, Next_Step_Due, Done`; all rows stay
+`Done=FALSE`.
+
+The Sheet holds 3 goals and 23 milestones:
 
 | Goal | Outcome | Due | Milestones |
 |---|---|---|---|
 | `G001` R50,000 gross in month 3 | R50,000 gross revenue in month 3 for Happy Hunter Digital | 2027-04-10 | 16 (13 weekly steps + Month 1 R15,000 / Month 2 R30,000 / Month 3 R50,000) |
-| `G002` 6 new monthly retainers | Sign 6 new monthly retainers by 10 April 2027 | 2027-04-10 | 3 (Triple 4 retainer by 2027-02-10; 3 new in Month 2 by 2027-03-10; 3 new in Month 3 by 2027-04-10) |
-| `G003` 780 contacts in 13 weeks | 780 outreach contacts at 60 a week / 12 a working day | 2027-04-10 | 3 (Weeks 1-4: 240 by 2027-02-05; Weeks 5-8: 480 by 2027-03-05; Weeks 9-13: 780 by 2027-04-09) |
+| `G002` 6 new monthly retainers | Sign 6 new monthly retainers by 10 April 2027 | 2027-04-10 | 3 (Week 1 gate by 2027-01-15; 3 new in Month 2 by 2027-03-10; 3 new in Month 3 by 2027-04-10) |
+| `G003` 780 contacts in 13 weeks | 780 outreach contacts = 744 on 62 working days (Week 11 = 36, Week 12 = 48) + 36 on three Saturday buffer days | 2027-04-10 | 4 (Weeks 1-4: 240 by 2027-02-05; Weeks 5-8: 480 by 2027-03-05; Buffer days +36 by 2027-04-03; Weeks 9-13 working days +264 = 744 by 2027-04-09) |
 
-Each goal carries the plan's offer ladder (free health check -> R3,950 Visibility Audit ->
-monthly retainer), monthly revenue targets, year targets (R680,000), daily routine,
-marketing cadence, POPIA note and obstacles in its `notes` / `focus_block`. `why` and
-`identity` are intentionally left empty because the plan says "Because: (write your own
-reason here)". The daily planner CSV stays a tracking grid (all rows `Done=FALSE`); nothing
-was logged as a check-in.
+Each goal carries the plan's offer ladder (free health check -> R3,950 Visibility
+Audit -> monthly retainer), pricing key, monthly revenue targets, year targets
+(R680,000), delivery guardrails, morning block, holiday-adjusted contacts,
+marketing cadence, POPIA note and obstacles in its `notes` / `focus_block`.
+`why` and `identity` are intentionally left empty because the plan says
+"Because: (write your own reason here)". The daily planner CSV stays a tracking
+grid; nothing was logged as a check-in.
 
-Re-run (idempotent, skips goals whose title already exists):
+Re-run (idempotent sync: matches goals by title, updates only the plan fields so
+`why`/`identity` stay intact, matches milestones by due date and renames/adds in
+place; milestone completions are preserved):
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\load_90_day_plan.py            # dry run
 .\.venv\Scripts\python.exe scripts\load_90_day_plan.py --apply    # write to Sheet
+
+# Upgrade a copy of the original daily planner CSV (idempotent; already applied)
+.\.venv\Scripts\python.exe scripts\revise_daily_planner.py [path\to\planner.csv]
 ```
 
 ## What it does
@@ -42,7 +86,7 @@ Re-run (idempotent, skips goals whose title already exists):
 | `list_goals` / `get_goal` | Browse goals (with milestones and check-ins) |
 | `update_goal` | Edit any field, progress, status (`active/paused/blocked/done/archived`) |
 | `complete_goal` / `archive_goal` | Finish or soft-delete (history kept) |
-| `add_milestone` / `complete_milestone` / `delete_milestone` | Break goals into weekly steps (protocol 6) |
+| `add_milestone` / `update_milestone` / `complete_milestone` / `delete_milestone` | Break goals into weekly steps and edit titles, due dates and order (protocol 6) |
 | `log_checkin` | Record what moved, blockers, next step, new progress, identity evidence, recovery, energy |
 | `daily_plan` | Pick the top active goal and build today's protocol: 2 focus blocks, hardest task first, protected focus, recovery cutoff |
 | `weekly_review` | Progress per goal, check-ins, milestones done, stalled goals, overdue, due soon, protocol prompts |
@@ -87,9 +131,9 @@ goal-tracker-agent/
     tracker.py       domain logic (goals, milestones, check-ins, daily plan, weekly review)
     storage.py       JsonStore + SheetsStore (auto-selected)
     protocols.py     the 10 protocols + the 10 business rules
-  plans/             source 90-day plan PDF + daily planner CSV
-  scripts/           load_90_day_plan.py, check_sheets.py, demo.py
-  tests/             unittest suite (19 tests, JSON + fake Sheets round-trip + plan loader)
+  plans/             original plan PDF, Revision 2 PDF + HTML source, daily planner CSV
+  scripts/           load_90_day_plan.py, revise_daily_planner.py, check_sheets.py, demo.py
+  tests/             unittest suite (22 tests, JSON + fake Sheets round-trip + plan loader + CSV)
   .env.example
   requirements.txt
 ```

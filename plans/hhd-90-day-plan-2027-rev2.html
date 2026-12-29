@@ -1,0 +1,373 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Hunter Digital: 90-Day Plan to R50,000 a Month - Revision 2</title>
+<style>
+  @font-face { font-family: 'Sora'; src: url('../web/public/fonts/Sora.ttf') format('truetype'); font-weight: 100 800; font-style: normal; }
+  @font-face { font-family: 'Inter'; src: url('../web/public/fonts/Inter-Variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('../web/public/fonts/JetBrainsMono-600.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+
+  :root {
+    --ink: #0B0B0F;
+    --ink-2: #2A2A30;
+    --muted: #6A6A72;
+    --line: #DED8CC;
+    --line-soft: #ECE7DD;
+    --cream: #F5F2EB;
+    --paper: #FFFFFF;
+    --amber: #EAB308;
+    --amber-dark: #A16207;
+    --amber-soft: #FEF3C7;
+    --panel: #FAF8F4;
+    --green: #166534;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font-family: 'Inter', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: Letter; margin: 0; }
+  .page {
+    width: 8.5in; height: 11in; padding: 0.52in 0.62in 0.5in;
+    position: relative; overflow: hidden; page-break-after: always; background: var(--paper);
+  }
+  .page:last-child { page-break-after: auto; }
+  .page-foot {
+    position: absolute; left: 0.62in; right: 0.62in; bottom: 0.3in;
+    display: flex; justify-content: space-between; align-items: center;
+    font: 600 7.4pt/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    border-top: 1px solid var(--line-soft); padding-top: 8px;
+  }
+
+  /* Cover band */
+  .band { background: var(--ink); color: #FAFAFA; border-radius: 10px; padding: 26px 28px 24px; margin-bottom: 18px; }
+  .band-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 34px; height: 34px; border-radius: 7px; object-fit: contain; display: block; }
+  .brand-name { font: 700 13pt/1 'Sora', sans-serif; letter-spacing: -.02em; color: #FAFAFA; }
+  .brand-name span { color: var(--amber); }
+  .tag { font: 600 7.4pt/1 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #A1A1AA; }
+  .rev-badge { background: var(--amber); color: var(--ink); font: 700 7.4pt/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 4px; }
+  .band h1 { font: 700 23pt/1.12 'Sora', sans-serif; letter-spacing: -.025em; margin: 0 0 12px; max-width: 6.9in; }
+  .band .sub { font-size: 9.2pt; line-height: 1.45; color: #D4D4D8; margin: 0; }
+
+  /* Page heads */
+  .p-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+  .p-head .brand { gap: 8px; }
+  .p-head .brand img { width: 24px; height: 24px; border-radius: 5px; }
+  .p-head .brand-name { color: var(--ink); font-size: 10pt; }
+  .p-eyebrow { font: 600 7.4pt/1 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--amber-dark); margin-bottom: 5px; }
+  .p-title { font: 700 17pt/1.1 'Sora', sans-serif; letter-spacing: -.02em; margin: 0; }
+  .p-head .right { font: 600 7.4pt/1 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-bottom: 3px; }
+
+  h2 { font: 700 12pt/1.2 'Sora', sans-serif; letter-spacing: -.015em; margin: 14px 0 6px; }
+  h2:first-child { margin-top: 0; }
+  h3 { font: 700 9.4pt/1.25 'Sora', sans-serif; margin: 0 0 4px; }
+  p { margin: 0 0 7px; font-size: 9.2pt; line-height: 1.45; color: var(--ink-2); }
+  .small { font-size: 8.2pt; line-height: 1.4; color: var(--muted); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; letter-spacing: .02em; }
+  strong { color: var(--ink); }
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 8px; }
+  th { font: 600 7.2pt/1.2 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 8px 5px 0; border-bottom: 1px solid var(--line); }
+  td { font-size: 8.8pt; line-height: 1.38; padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line-soft); vertical-align: top; color: var(--ink-2); }
+  td:first-child { color: var(--ink); }
+  tr:last-child td { border-bottom: 0; }
+  .num { text-align: right; padding-right: 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap; }
+  th.num { text-align: right; padding-right: 0; }
+  table.tight td { padding-top: 4px; padding-bottom: 4px; }
+
+  .quote { border-left: 3px solid var(--amber); background: var(--panel); border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 0 0 12px; font-size: 9pt; }
+  .quote .q { font: 700 11.5pt/1.2 'Sora', sans-serif; color: var(--ink); }
+  .quote .hint { font: 500 8pt/1.3 'JetBrains Mono', monospace; color: var(--muted); }
+  .callout { background: var(--amber-soft); border-left: 3px solid var(--amber-dark); border-radius: 0 6px 6px 0; padding: 10px 14px; margin: 10px 0 0; }
+  .callout h3 { font-size: 9.2pt; margin-bottom: 4px; }
+  .callout p, .callout li { font-size: 8.6pt; line-height: 1.42; }
+  .callout p:last-child { margin-bottom: 0; }
+  .box { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 7px; padding: 11px 14px; margin: 0 0 10px; }
+  .box h3 { font-size: 9.2pt; margin-bottom: 6px; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 8px; padding-left: 15px; }
+  li { font-size: 8.9pt; line-height: 1.42; color: var(--ink-2); margin-bottom: 3px; }
+  li::marker { color: var(--amber-dark); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 7px; padding: 9px 11px; }
+  .stat .k { font: 600 6.8pt/1.2 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .stat .v { font: 700 14pt/1.1 'Sora', sans-serif; letter-spacing: -.02em; color: var(--ink); margin-top: 3px; }
+  .stat .v.amber { color: var(--amber-dark); }
+  .stat .sub { font-size: 7.4pt; line-height: 1.3; color: var(--muted); margin-top: 2px; }
+  .total-strip { display: flex; align-items: center; justify-content: space-between; background: var(--ink); color: #FAFAFA; border-radius: 7px; padding: 9px 14px; margin: 0 0 12px; }
+  .total-strip .label { font: 600 7.4pt/1.3 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase; color: #A1A1AA; }
+  .total-strip .val { font: 700 11pt/1 'Sora', sans-serif; }
+  .total-strip .val em { font-style: normal; color: var(--amber); }
+  .eq { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 6px; padding: 6px 10px; margin: 0 0 5px; font: 500 8.3pt/1.4 'JetBrains Mono', monospace; color: var(--ink-2); }
+  .eq b { color: var(--ink); }
+  .footnote { font-size: 7.6pt; line-height: 1.38; color: var(--muted); margin-top: -3px; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="band">
+    <div class="band-top">
+      <div class="brand">
+        <img src="../web/public/assets/happyhunterdigital_logo.jpg" alt="happyhunterdigital">
+        <div class="brand-name">happyhunter<span>digital</span></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="tag">2027 Goal Strategy</span>
+        <span class="rev-badge">Revision 2</span>
+      </div>
+    </div>
+    <h1>Happy Hunter Digital: 90-Day Plan to R50,000 a Month</h1>
+    <p class="sub">Prepared for Thabo Motsumi &middot; 29 December 2026 &middot; Revision 2 &middot; Plan runs 11 January to 10 April 2027</p>
+  </div>
+
+  <h2>The three 90-day goals</h2>
+  <table>
+    <thead><tr><th style="width:34%">Goal (result)</th><th>Daily action you control</th></tr></thead>
+    <tbody>
+      <tr><td><strong>R50,000 gross in month 3</strong></td><td>12 outreach contacts every working day (holiday-adjusted: 36 in Week 11, 48 in Week 12; 3 buffer days cover the gap)</td></tr>
+      <tr><td><strong>6 new monthly retainers</strong></td><td>Follow up every open proposal within 2 days</td></tr>
+      <tr><td><strong>780 contacts in 13 weeks</strong></td><td>Block the first 2 hours for outreach</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote">
+    <div class="q">Because:</div>
+    <div class="hint">(write your own reason here)</div>
+  </div>
+
+  <h2>Triple 4 retainer</h2>
+  <ul>
+    <li>Offer <strong>£300 a month</strong> (about <strong>R6,750</strong> at R22.50 to the pound), on a 3-month term.</li>
+    <li><strong>Included:</strong> site care and fixes up to 4 hours a month, SEO and AI search visibility, and a monthly report.</li>
+    <li><strong>Excluded:</strong> ad spend, third-party fees and new features, which you quote separately.</li>
+    <li><strong>Fallback if £300 is too much:</strong> £150 a month for site care only (about R3,375 a month).</li>
+    <li><strong>Also collect the £350 still owing</strong> (about R7,875) when it falls due under your agreement.</li>
+  </ul>
+
+  <div class="callout">
+    <h3>Week 1 gate &middot; decide by Friday 15 January</h3>
+    <p>Confirm the <strong>£350 balance payment schedule</strong> and pitch the <strong>£300/month retainer</strong> in Week 1. Do not leave the fallback open until Month 3.</p>
+    <p><strong>If Triple 4 takes the £150 site-care fallback</strong> (R3,375 instead of R6,750): the plan loses R3,375 a month, so book <strong>one extra R3,950 Visibility Audit in the Weeks 3&ndash;4 health-check cycle immediately</strong>. Fallback totals: Month 1 R15,200 (R19,150 with the extra audit), Month 2 R31,005, Month 3 R50,135. If Triple 4 says no to any retainer: Month 1 R11,825 and Month 3 R46,760, where the extra audit (R3,950) takes Month 3 to R50,710.</p>
+  </div>
+
+  <div class="page-foot"><span>Happy Hunter Digital &middot; 90-Day Plan &middot; Revision 2</span><span>Page 1 of 5</span></div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="p-head">
+    <div>
+      <div class="p-eyebrow">Targets &amp; pricing</div>
+      <h1 class="p-title">What the numbers add up to</h1>
+    </div>
+    <div class="right">Months 1&ndash;3 &middot; R106,490 planned</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Floor &middot; Months 1&ndash;3</div><div class="v">R95,000</div><div class="sub">R15k + R30k + R50k</div></div>
+    <div class="stat"><div class="k">Planned &middot; Months 1&ndash;3</div><div class="v amber">R106,490</div><div class="sub">R18,600 + R34,380 + R53,510</div></div>
+    <div class="stat"><div class="k">Above floor</div><div class="v">+R11,490</div><div class="sub">using the pricing key below</div></div>
+    <div class="stat"><div class="k">Year &middot; floor</div><div class="v">R680,000</div><div class="sub">months 4&ndash;12 reviewed after day 90</div></div>
+  </div>
+
+  <h2>The year</h2>
+  <table class="tight">
+    <thead><tr><th style="width:28%">Period (from 11 January 2027)</th><th>Monthly targets</th><th class="num">Total</th></tr></thead>
+    <tbody>
+      <tr><td>Months 1&ndash;3</td><td>R15k, R30k, R50k</td><td class="num">R95,000 floor<br>R106,490 planned</td></tr>
+      <tr><td>Months 4&ndash;6</td><td>R50k, R55k, R60k</td><td class="num">R165,000</td></tr>
+      <tr><td>Months 7&ndash;9</td><td>R60k, R65k, R70k</td><td class="num">R195,000</td></tr>
+      <tr><td>Months 10&ndash;12</td><td>R70k, R75k, R80k</td><td class="num">R225,000</td></tr>
+      <tr><td><strong>Year</strong></td><td>These are gross targets. Review months 4&ndash;12 after day 90 using what really happened.</td><td class="num"><strong>R680,000 floor</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Months 1 to 3</h2>
+  <table class="tight">
+    <thead><tr><th style="width:17%"></th><th style="width:26%">Month 1 &middot; 11 Jan&ndash;10 Feb</th><th style="width:28%">Month 2 &middot; 11 Feb&ndash;10 Mar</th><th>Month 3 &middot; 11 Mar&ndash;10 Apr</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Floor target</strong></td><td class="num" style="text-align:left">R15,000</td><td class="num" style="text-align:left">R30,000</td><td class="num" style="text-align:left">R50,000</td></tr>
+      <tr><td><strong>Triple 4</strong></td><td>£350 + £300 retainer (R14,650)</td><td>Retainer (R6,750)</td><td>Retainer (R6,750)</td></tr>
+      <tr><td><strong>New retainers</strong></td><td>0</td><td>1 WhatsApp full, 1 AI Answers, 1 Google Business Growth</td><td>1 of each again (the Month 2 retainers are counted again too)</td></tr>
+      <tr><td><strong>Once-off sales</strong></td><td>1 Visibility Audit (R3,950)</td><td>1 online store (R8,500), 1 WhatsApp bot (R2,730)</td><td>1 online store (R8,500), 2 WhatsApp bots (R5,460)</td></tr>
+      <tr><td><strong>Planned total</strong></td><td class="num" style="text-align:left"><strong>R18,600</strong></td><td class="num" style="text-align:left"><strong>R34,380</strong></td><td class="num" style="text-align:left"><strong>R53,510</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Pricing key</h2>
+  <table class="tight">
+    <thead><tr><th style="width:30%">Item</th><th style="width:26%">Price</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Visibility Audit</td><td class="num" style="text-align:left">R3,950 once-off</td><td>Catalogue (AI Visibility Audit)</td></tr>
+      <tr><td>Online store</td><td class="num" style="text-align:left">R8,500 once-off</td><td>Catalogue (E-commerce website from R8,500)</td></tr>
+      <tr><td>WhatsApp bot</td><td class="num" style="text-align:left">R2,730 once-off*</td><td>Planning price used by this plan's totals</td></tr>
+      <tr><td>WhatsApp full retainer</td><td class="num" style="text-align:left">R6,500 / month</td><td>Catalogue (WhatsApp Marketing Full Package)</td></tr>
+      <tr><td>AI Answers retainer</td><td class="num" style="text-align:left">R5,950 / month</td><td>Catalogue (AI Answers Optimization)</td></tr>
+      <tr><td>Google Business Growth retainer</td><td class="num" style="text-align:left">R3,950 / month</td><td>Catalogue (Google Business Growth Plan)</td></tr>
+      <tr><td>Triple 4</td><td class="num" style="text-align:left">£300/mo &asymp; R6,750</td><td>Plan; FX R22.50/£, rounded up to the next R25 (so &pound;650 = R14,650)</td></tr>
+      <tr><td>Triple 4 fallback</td><td class="num" style="text-align:left">£150/mo &asymp; R3,375</td><td>Site care only</td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">*The plan's totals imply a R2,730 entry bot. The catalogue WhatsApp Bot Setup is from R4,950; selling at R4,950 adds R2,220 to Month 2 and R4,440 to Month 3 (Months 1&ndash;3 planned R113,150). Confirm your quote before selling. &pound;350 balance = R7,875; &pound;300 = R6,750; &pound;150 = R3,375. The line-by-line math for each month is on page 3.</p>
+
+  <div class="page-foot"><span>Happy Hunter Digital &middot; 90-Day Plan &middot; Revision 2</span><span>Page 2 of 5</span></div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="page">
+  <div class="p-head">
+    <div>
+      <div class="p-eyebrow">Execution &middot; weeks and contacts</div>
+      <h1 class="p-title">Weeks, holiday contacts and the monthly math</h1>
+    </div>
+    <div class="right">780 contacts &middot; 36 + 48 in Weeks 11&ndash;12</div>
+  </div>
+
+  <h2>How the planned totals add up</h2>
+  <div class="eq"><b>Month 1:</b> R14,650 (Triple 4 &pound;350 + &pound;300 retainer) + R3,950 audit = <b>R18,600</b></div>
+  <div class="eq"><b>Month 2:</b> R6,750 + R6,500 + R5,950 + R3,950 + R8,500 + R2,730 (bot) = <b>R34,380</b></div>
+  <div class="eq"><b>Month 3:</b> R6,750 + R16,400 (Month 2 retainers again) + R16,400 (one of each new) + R8,500 + 2 &times; R2,730 = <b>R53,510</b></div>
+  <div class="eq" style="background:#fff;"><b>Months 1&ndash;3:</b> R18,600 + R34,380 + R53,510 = <b>R106,490 planned</b> vs R15,000 + R30,000 + R50,000 = <b>R95,000 floor</b></div>
+
+  <h2>Weekly goals</h2>
+  <table class="tight">
+    <thead><tr><th style="width:15%">Weeks</th><th>Focus</th><th style="width:16%">Contacts</th><th class="num" style="width:13%">Sales conversations</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1&ndash;2</strong></td><td>Retainer talk with Triple 4 (Week 1 gate); list 150 names; publish 2 case studies with permission</td><td>60 a week</td><td class="num">3&ndash;4</td></tr>
+      <tr><td><strong>3&ndash;4</strong></td><td>Free health checks that lead to paid audits; book the extra audit here if Triple 4 took the £150 fallback</td><td>60 a week</td><td class="num">4</td></tr>
+      <tr><td><strong>5&ndash;8</strong></td><td>Turn audits into retainers; ask every buyer for 2 referrals</td><td>60 a week</td><td class="num">5</td></tr>
+      <tr><td><strong>9&ndash;10</strong></td><td>Close retainers; deliver well; keep the pipeline full</td><td>60 a week</td><td class="num">6</td></tr>
+      <tr><td><strong>11</strong><br><span class="small">Tue 23 &ndash; Thu 25 Mar</span></td><td>Holiday week: 3 working days (Mon 22 Mar public holiday). Send and follow up proposals; weekly review.</td><td><strong>36</strong> (3 &times; 12)</td><td class="num">6</td></tr>
+      <tr><td><strong>12</strong><br><span class="small">Tue 30 Mar &ndash; Fri 2 Apr</span></td><td>Holiday week: 4 working days (Good Friday 26 Mar, Family Day 29 Mar). Client reports; close open proposals; referrals.</td><td><strong>48</strong> (4 &times; 12)</td><td class="num">6</td></tr>
+      <tr><td><strong>13</strong><br><span class="small">Mon 5 &ndash; Fri 9 Apr</span></td><td>Close proposals; follow up unpaid invoices; set budget; draft the next 90 days; 90-day review.</td><td>60 (5 &times; 12)</td><td class="num">6</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <h3>Holiday weeks and buffer days</h3>
+    <p>Weeks 11 and 12 are <strong>36</strong> and <strong>48</strong> contacts, not 60. The 62 working days in the planner give 62 &times; 12 = 744 contacts. Three Saturday buffer days add the missing 36: <strong>Sat 20 Mar, Sat 27 Mar and Sat 3 Apr</strong>, 12 catch-up contacts each. 744 + 36 = <strong>780</strong>. Friday review (30 minutes): contacts made, conversations, proposals sent, money received, one thing to change next week. Log them in the daily planner; the new <strong>Channel</strong> and <strong>Next_Step_Due</strong> columns record where the lead came from and the next follow-up date (every open proposal within 2 days).</p>
+  </div>
+
+  <div class="page-foot"><span>Happy Hunter Digital &middot; 90-Day Plan &middot; Revision 2</span><span>Page 3 of 5</span></div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <div class="p-head">
+    <div>
+      <div class="p-eyebrow">Execution &middot; capacity and routine</div>
+      <h1 class="p-title">Hours, delivery capacity and the morning block</h1>
+    </div>
+    <div class="right">40&ndash;48 hours a week</div>
+  </div>
+
+  <h2>Hours and delivery capacity</h2>
+  <div class="stats">
+    <div class="stat"><div class="k">Selling</div><div class="v">24 h</div><div class="sub">08:00&ndash;12:00 plus the 13:00 call window</div></div>
+    <div class="stat"><div class="k">Delivery</div><div class="v amber">12&ndash;16 h</div><div class="sub">up from 8 h for 2 stores + 3 bots</div></div>
+    <div class="stat"><div class="k">Content</div><div class="v">4 h</div><div class="sub">organic posts, 3 a week</div></div>
+    <div class="stat"><div class="k">Partner projects</div><div class="v">0&ndash;4 h</div><div class="sub">capped; comes from delivery slack only</div></div>
+  </div>
+  <ul>
+    <li><strong>Why delivery goes up:</strong> selling 2 online stores and 3 WhatsApp bots in the 60 days of Months 2&ndash;3 needs 12&ndash;16 delivery hours a week, not 8. Partner-project overruns are trimmed to fund it.</li>
+    <li><strong>Partner projects</strong> (Integrated Wellth Solutions, Profuse Beauty, Ludo League SA) are capped at 4 hours in total and come out of delivery slack &ndash; never out of the selling block or the 13:00 call window.</li>
+    <li><strong>Scope boundaries on every custom build quote:</strong> fixed deliverables in writing; excluded items (ad spend, third-party fees, extra pages, new features) quoted separately; the delivery clock starts when content and access are received.</li>
+    <li><strong>Delivery guardrail:</strong> if delivery runs past 16 hours a week for 2 weeks in a row, pause new build sales and sell the R3,950 audit until delivery is back under 16 hours a week.</li>
+  </ul>
+
+  <h2>Morning sales block &amp; the daily routine</h2>
+  <p style="margin-bottom:6px;"><strong>Batch the mornings:</strong> Tue/Thu are in-person route days; Mon/Wed/Fri are high-velocity WhatsApp, phone and referral follow-ups; 13:00&ndash;15:00 stays protected for calls and proposals.</p>
+  <table class="tight">
+    <thead><tr><th style="width:22%">If it is</th><th>Then I will</th></tr></thead>
+    <tbody>
+      <tr><td><strong>07:45</strong></td><td>Read the goals and pick the one task that matters most</td></tr>
+      <tr><td><strong>08:00</strong> (daily)</td><td>Send 4 follow-ups</td></tr>
+      <tr><td><strong>08:30</strong> (daily)</td><td>Make 4 referral requests or warm replies</td></tr>
+      <tr><td><strong>10:00</strong> Mon/Wed/Fri</td><td>Make 4 WhatsApp or phone touches (high-velocity block)</td></tr>
+      <tr><td><strong>10:00</strong> Tue/Thu</td><td>Visit 4 businesses in person on a route set the evening before (2 route days a week; add a third only if the pipeline is behind)</td></tr>
+      <tr><td><strong>13:00</strong></td><td>Hold sales calls and send proposals (protected window &ndash; no visits or delivery)</td></tr>
+      <tr><td><strong>15:00</strong></td><td>Do client work</td></tr>
+      <tr><td><strong>16:30</strong></td><td>Log the numbers, write tomorrow's first action and, for Tue/Thu mornings, tomorrow's route</td></tr>
+    </tbody>
+  </table>
+  <p class="small"><strong>Never miss twice.</strong> If you miss a day, do the normal 12 the next day. Do not double up.</p>
+
+  <div class="page-foot"><span>Happy Hunter Digital &middot; 90-Day Plan &middot; Revision 2</span><span>Page 4 of 5</span></div>
+</section>
+
+<!-- ============================== PAGE 5 ============================== -->
+<section class="page">
+  <div class="p-head">
+    <div>
+      <div class="p-eyebrow">Rules of the road</div>
+      <h1 class="p-title">Marketing, projects, obstacles and what changed</h1>
+    </div>
+    <div class="right">Organic only</div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2>Organic marketing only</h2>
+      <ul>
+        <li>Post 3 times a week: one client result, one common mistake you can fix, one offer of the free health check.</li>
+        <li>Reply to every comment and message the same day.</li>
+        <li>Sales path: free health check, then R3,950 audit, then a monthly retainer.</li>
+        <li>Cold electronic marketing and calls can need consent under POPIA. Use past contacts carefully, referrals, replies to enquiries and in-person visits.</li>
+        <li><strong>After day 90:</strong> put 10% of monthly revenue into marketing (R5,000 at R50,000). This is separate from your overheads of up to R5,000.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Projects that pay later</h2>
+      <p>Integrated Wellth Solutions, Profuse Beauty and Ludo League SA do not count towards any target above.</p>
+      <ul>
+        <li>Give them 4 hours a week in total (0&ndash;4 partner hours), never more. Trim any overrun so partner work never touches the selling block or delivery capacity.</li>
+        <li>Put each deal in writing: what you do, what they pay (for example 10% of online sales or a set retainer), and when payment starts.</li>
+        <li>Profuse Beauty already has a live WordPress shop, so help it sell there before spending unpaid time on a rebuild.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Obstacles and plans</h2>
+  <table class="tight">
+    <thead><tr><th style="width:38%">If</th><th>Then</th></tr></thead>
+    <tbody>
+      <tr><td>Delivery work eats the selling time</td><td>Keep 08:00&ndash;12:00 for sales; Tue/Thu routes start only after the 08:00 and 08:30 blocks</td></tr>
+      <tr><td>You feel like building a new tool</td><td>Write it down for after day 90</td></tr>
+      <tr><td>A prospect says it is too expensive</td><td>Offer a smaller first step: the R3,950 audit</td></tr>
+      <tr><td>Week 6 has fewer than 2 retainer proposals out</td><td>Spend the next week only on follow-ups and referrals</td></tr>
+      <tr><td>Delivery runs past 16 hrs/week for 2 weeks</td><td>Pause new build sales and sell audits until delivery is back under 16 hrs/week</td></tr>
+      <tr><td>Triple 4 takes the £150/month site-care fallback</td><td>Book the extra R3,950 audit in the Weeks 3&ndash;4 health-check cycle, not in Month 3</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What changed in Revision 2</h2>
+  <div class="two-col">
+    <ul>
+      <li><strong>Months 1&ndash;3 total:</strong> R106,490 planned vs R95,000 floor, with a pricing key (audit, store, bot and each retainer tier) so every month adds up line by line.</li>
+      <li><strong>Holiday weeks marked:</strong> Week 11 = 36 contacts, Week 12 = 48; three Saturday buffer days (20 Mar, 27 Mar, 3 Apr) add 12 each to keep 780.</li>
+      <li><strong>Morning sales block batched:</strong> Tue/Thu in-person routes; Mon/Wed/Fri WhatsApp, phone and referral follow-ups; 13:00&ndash;15:00 protected for calls and proposals.</li>
+    </ul>
+    <ul>
+      <li><strong>Delivery capacity protected:</strong> delivery moved from 8 to 12&ndash;16 hours a week; partner projects capped at 4 hours from delivery slack; scope boundaries on every custom build quote.</li>
+      <li><strong>Daily planner CSV:</strong> adds Channel and Next_Step_Due (every open proposal gets a follow-up within 2 days).</li>
+      <li><strong>Triple 4 fallback gated in Week 1:</strong> confirm the £350 balance schedule and pitch £300/month by 15 January; if they drop to £150/month site care, trigger the extra R3,950 audit immediately.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Assumptions to confirm before 11 January</h3>
+    <ul>
+      <li><strong>WhatsApp bot planning price R2,730 once-off.</strong> This is the price implied by the plan's totals. The catalogue's WhatsApp Bot Setup is from R4,950; if you sell at R4,950, Month 2 becomes R36,600 and Month 3 becomes R57,950 (Months 1&ndash;3 = R113,150).</li>
+      <li><strong>Exchange rate R22.50 to the pound,</strong> with pound amounts rounded up to the next R25 (covers the bank spread).</li>
+      <li><strong>Public holidays 2027:</strong> Human Rights Day observed Mon 22 March; Good Friday 26 March; Family Day 29 March. Weeks 11 and 12 in the daily planner are already Tue-start weeks.</li>
+    </ul>
+  </div>
+
+  <div class="page-foot"><span>Happy Hunter Digital &middot; 90-Day Plan &middot; Revision 2</span><span>Page 5 of 5</span></div>
+</section>
+
+</body>
+</html>
