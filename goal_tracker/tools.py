@@ -212,6 +212,11 @@ def protocol_guide(number: int | None = None) -> dict[str, Any]:
     return _run("protocol_guide", lambda: Tracker().protocol_guide(number))
 
 
+def rules_guide(number: int | None = None) -> dict[str, Any]:
+    """Return the 10 business rules (Hormozi), or one rule by number."""
+    return _run("rules_guide", lambda: Tracker().rules_guide(number))
+
+
 ALL_TOOLS = [
     add_goal,
     list_goals,
@@ -226,4 +231,5 @@ ALL_TOOLS = [
     daily_plan,
     weekly_review,
     protocol_guide,
+    rules_guide,
 ]

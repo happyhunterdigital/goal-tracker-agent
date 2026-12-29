@@ -23,11 +23,20 @@ function Icon({ name, stroke = true }) {
   )
 }
 
-function CalendarCard({ goals, milestones, checkins }) {
+function fmtDate(iso, withYear = false) {
+  if (!iso) return ''
+  const [y, m, d] = iso.split('-').map(Number)
+  const dt = new Date(y, (m || 1) - 1, d || 1)
+  const opts = withYear ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }
+  return dt.toLocaleDateString('en-GB', opts)
+}
+
+function CalendarCard({ goals, milestones }) {
   const now = new Date()
   const year = now.getFullYear()
   const month = now.getMonth()
   const today = now.getDate()
+  const todayIso = now.toLocaleDateString('sv-SE')
   const monthName = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
   const firstDow = new Date(year, month, 1).getDay()
   const daysInMonth = new Date(year, month + 1, 0).getDate()
@@ -35,7 +44,9 @@ function CalendarCard({ goals, milestones, checkins }) {
   const dueDates = new Set()
   for (const g of goals) if (g.due_date) dueDates.add(g.due_date)
   for (const m of milestones) if (m.due_date && m.status !== 'done') dueDates.add(m.due_date)
-  const thisMonthDue = [...dueDates].filter((d) => d.startsWith(`${year}-${pad(month + 1)}`)).length
+  const thisMonthPrefix = `${year}-${pad(month + 1)}`
+  const thisMonthDue = [...dueDates].filter((d) => d.startsWith(thisMonthPrefix)).length
+  const nextDue = [...dueDates].filter((d) => d >= todayIso).sort()[0]
   const cells = []
   for (let i = 0; i < firstDow; i++) cells.push(null)
   for (let d = 1; d <= daysInMonth; d++) cells.push(d)
@@ -56,7 +67,7 @@ function CalendarCard({ goals, milestones, checkins }) {
       </div>
       <div className="card-note">
         {thisMonthDue} {thisMonthDue === 1 ? 'item' : 'items'} due this month
-        {checkins.length ? ` / ${checkins.length} check-ins logged` : ''}
+        {nextDue && nextDue > `${thisMonthPrefix}-31` ? ` / next due ${fmtDate(nextDue, true)}` : ''}
       </div>
     </div>
   )
@@ -77,6 +88,12 @@ export default function Dashboard({ boot, onRefresh, onAction, onNav, onAddGoal,
     return d.toLocaleDateString('sv-SE')
   })
   const checkinDates = new Set(checkins.map((c) => c.date))
+  const last7Checkins = last7.filter((d) => checkinDates.has(d)).length
+  const recoveryDates = new Set(
+    (boot.weeklyReview.recovery || []).filter((r) => r.recovery).map((r) => r.date),
+  )
+  const last7Recovery = last7.filter((d) => recoveryDates.has(d)).length
+  const focusBlock = String(plan.protected_focus || '').split(/[.;]/)[0].trim()
   const activeProgress = goals.length ? Math.round(goals.reduce((s, g) => s + Number(g.progress || 0), 0) / goals.length) : 0
   const dueSoon = (boot.weeklyReview.due_soon || []).length + (boot.weeklyReview.overdue || []).length
 
@@ -140,7 +157,7 @@ export default function Dashboard({ boot, onRefresh, onAction, onNav, onAddGoal,
                     {m.status === 'done' && <span className="tag">Completed</span>}
                     {m.status !== 'done' && (
                       <div className="task-meta">
-                        {m.due_date && <><i className="dot-amber" /> Due {m.due_date === todayIso ? 'today' : m.due_date}</>}
+                        {m.due_date && <><i className="dot-amber" /> Due {fmtDate(m.due_date, true)}</>}
                         {!m.due_date && 'Open milestone'}
                       </div>
                     )}
@@ -151,7 +168,7 @@ export default function Dashboard({ boot, onRefresh, onAction, onNav, onAddGoal,
             </div>
 
             {/* 2. Calendar */}
-            <CalendarCard goals={goals} milestones={milestones} checkins={checkins} />
+            <CalendarCard goals={goals} milestones={milestones} />
 
             {/* 3. Goals 2027 */}
             <div className="dash-card tone-goals">
@@ -182,7 +199,7 @@ export default function Dashboard({ boot, onRefresh, onAction, onNav, onAddGoal,
                 <span className="stat-value">{done.length}</span>
               </div>
               <div className="stat-row">
-                <span className="stat-label">Due / overdue</span>
+                <span className="stat-label">Due in 7 days / overdue</span>
                 <span className="stat-value">{dueSoon}</span>
               </div>
               <div className="card-note">{checkins.length} check-ins this period &bull; {(boot.weeklyReview.milestones_done || []).length} milestones done</div>
@@ -195,26 +212,23 @@ export default function Dashboard({ boot, onRefresh, onAction, onNav, onAddGoal,
                 <div className="habit-name">Daily check-in</div>
                 <div className="dots">
                   {last7.map((d) => <i className={checkinDates.has(d) ? 'on' : ''} key={d} />)}
-                  <span>{checkinDates.size}/7 days</span>
+                  <span>{last7Checkins}/7 days</span>
                 </div>
               </div>
               <div className="habit-row">
                 <div className="habit-name">Protected focus</div>
-                <div className="dots">
-                  {[0, 1, 2, 3, 4, 5, 6].map((i) => <i className={plan.protected_focus ? 'on' : ''} key={i} />)}
-                  <span>{plan.protected_focus ? 'Block set' : 'Not set'}</span>
-                </div>
+                <div className="habit-sub">{focusBlock || 'No focus block set'}</div>
               </div>
               <div className="habit-row">
                 <div className="habit-name">Recovery / cutoff</div>
                 <div className="dots">
-                  {last7.map((d) => {
-                    const hit = (boot.weeklyReview.recovery || []).some((r) => r.date === d && r.recovery)
-                    return <i className={hit ? 'on' : ''} key={d} />
-                  })}
-                  <span>{(boot.weeklyReview.recovery || []).length} logged</span>
+                  {last7.map((d) => <i className={recoveryDates.has(d) ? 'on' : ''} key={d} />)}
+                  <span>{last7Recovery}/7 days</span>
                 </div>
               </div>
+              {checkins.length === 0 && (
+                <div className="card-note" style={{ paddingTop: 4 }}>No check-ins in the last 7 days.</div>
+              )}
               <button className="clone-link" style={{ alignSelf: 'flex-start', marginTop: 12, fontSize: 12 }} type="button" onClick={() => onNav('today')}>Log check-in</button>
             </div>
 

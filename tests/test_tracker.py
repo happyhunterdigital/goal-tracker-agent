@@ -214,6 +214,15 @@ class TrackerTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.tracker.protocol_guide(11)
 
+    def test_rules_guide(self) -> None:
+        rules = self.tracker.rules_guide()
+        self.assertEqual(len(rules), 10)
+        self.assertEqual(rules[0]["name"], "Sell to the rich")
+        self.assertEqual(rules[-1]["name"], "Volume negates luck")
+        self.assertEqual(self.tracker.rules_guide(5)[0]["name"], "Speed")
+        with self.assertRaises(ValueError):
+            self.tracker.rules_guide(11)
+
 
 class SheetsStoreRoundTripTest(unittest.TestCase):
     def test_round_trip_through_sheets_store(self) -> None:
@@ -283,6 +292,9 @@ class ToolsTestCase(unittest.TestCase):
         self.assertEqual(plan["result"]["goal"]["id"], gid)
         review = tools.weekly_review()
         self.assertTrue(review["ok"])
+        rules = tools.rules_guide()
+        self.assertTrue(rules["ok"])
+        self.assertEqual(len(rules["result"]), 10)
 
     def test_tool_error_is_returned_not_raised(self) -> None:
         result = tools.get_goal("G999")
@@ -307,7 +319,51 @@ class PreviewFixtureTest(unittest.TestCase):
         self.assertEqual(len(data["goals"]), 3)
         self.assertEqual(len(data["milestones"]), 4)
         self.assertEqual(len(data["protocols"]), 10)
+        self.assertEqual(len(data["rules"]), 10)
         self.assertEqual(len(data["dailyPlan"]["goal"]["id"]), 4)
+
+
+class PlanLoaderTest(unittest.TestCase):
+    def test_plan_shape_and_idempotent_apply(self) -> None:
+        from datetime import date
+
+        from scripts.load_90_day_plan import PLAN, apply_plan
+
+        self.assertEqual(len(PLAN["goals"]), 3)
+        self.assertEqual([g["title"] for g in PLAN["goals"]], [
+            "R50,000 gross in month 3",
+            "6 new monthly retainers",
+            "780 contacts in 13 weeks",
+        ])
+        all_milestones = [m for g in PLAN["goals"] for m in g["milestones"]]
+        self.assertEqual(len(all_milestones), 22)
+        self.assertEqual(len({m["title"] for m in all_milestones}), 22)
+        for milestone in all_milestones:
+            date.fromisoformat(milestone["due_date"])  # must be a real date
+        self.assertIn("R50,000", PLAN["goals"][0]["outcome"])
+        self.assertEqual(PLAN["goals"][0]["why"], "")  # owner writes their own reason
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        store = JsonStore(Path(tmp.name) / "plan.json")
+        dry = apply_plan(store, PLAN, dry_run=True)
+        self.assertFalse(dry["applied"])
+        self.assertFalse(store.path.exists())  # dry run writes nothing
+        self.assertEqual(len(dry["addedGoals"]), 3)
+
+        first = apply_plan(store, PLAN)
+        self.assertEqual([g["id"] for g in first["addedGoals"]], ["G001", "G002", "G003"])
+        self.assertEqual(len(first["addedGoals"][0]["milestones"]), 16)
+        self.assertEqual(first["milestoneCount"], 22)
+        self.assertEqual(first["skippedGoals"], [])
+
+        second = apply_plan(store, PLAN)
+        self.assertEqual(second["addedGoals"], [])
+        self.assertEqual(len(second["skippedGoals"]), 3)
+        self.assertEqual(second["milestoneCount"], 22)
+        db = store.read()
+        self.assertTrue(all(g["notes"] for g in db["goals"]))
+        self.assertEqual(db["goals"][0]["priority"], "P1")
 
 
 if __name__ == "__main__":

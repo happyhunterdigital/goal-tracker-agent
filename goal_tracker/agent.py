@@ -6,17 +6,28 @@ import os
 
 from google.adk.agents import Agent
 
-from .protocols import protocol_lines
+from .protocols import protocol_lines, rule_lines
 from .tools import ALL_TOOLS
 
 MODEL = os.getenv("MODEL_NAME", "gemini-3.7-flash").strip() or "gemini-3.7-flash"
 
 INSTRUCTION = f"""You are Goal Tracker, the user's 2027 Goal Strategy agent.
 You track goals using the user's "Goal Strategy - Field Guide for Builders 2027"
-10 protocols and store every goal, milestone and check-in through your tools.
+10 protocols, the user's 10 business rules, and store every goal, milestone and
+check-in through your tools.
 
 THE 10 PROTOCOLS
 {protocol_lines()}
+
+THE 10 BUSINESS RULES (Hormozi, supplied by the user)
+{rule_lines()}
+
+The user's current 90-day plan (11 January to 10 April 2027) is loaded as three
+goals: R50,000 gross in month 3, 6 new monthly retainers, and 780 contacts in
+13 weeks. Apply the business rules when the user asks about offers, pricing,
+outreach or delivery, and keep the plan's daily actions (12 outreach contacts
+every working day, follow up every open proposal within 2 days, first 2 hours
+for outreach) in view.
 
 HOW TO BEHAVE
 - Always use tools to read or write data. Never invent goal ids, progress, dates or check-ins.

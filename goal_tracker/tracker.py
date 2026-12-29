@@ -11,7 +11,7 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-from .protocols import PROTOCOLS
+from .protocols import BUSINESS_RULES, PROTOCOLS
 from .storage import get_store
 
 # South Africa Standard Time is a fixed UTC+2 with no daylight saving, so a
@@ -536,3 +536,12 @@ class Tracker:
             if int(protocol["number"]) == int(number):
                 return [protocol]
         raise ValueError(f"Protocol number must be 1-{len(PROTOCOLS)}.")
+
+    def rules_guide(self, number: int | None = None) -> list[dict[str, Any]]:
+        """The 10 business rules (Hormozi) the user supplied as operating rules."""
+        if number is None:
+            return list(BUSINESS_RULES)
+        for rule in BUSINESS_RULES:
+            if int(rule["number"]) == int(number):
+                return [rule]
+        raise ValueError(f"Rule number must be 1-{len(BUSINESS_RULES)}.")

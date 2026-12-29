@@ -203,6 +203,7 @@ a { color: inherit; text-decoration: none; }
 /* Check-in / habit card */
 .habit-row { padding: 8px 0; }
 .habit-name { font: 600 14px/20px var(--font-sans); color: var(--ink-ink); }
+.habit-sub { font-size: 12px; line-height: 17px; color: var(--text-muted); margin-top: 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .dots { display: flex; gap: 5px; margin-top: 5px; align-items: center; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(202,138,4,.22); display: block; }
 .dots i.on { background: var(--brand-amber-dark); }
@@ -355,6 +356,12 @@ h3 { font: 600 16px/24px var(--font-sans); color: var(--ink-ink); margin: 0; }
 .protocol-card .why { font-size: 13px; line-height: 20px; color: var(--text-secondary); }
 .protocol-card ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: var(--text-secondary); }
 .protocol-card li + li { margin-top: 4px; }
+.protocol-card.rule { border-left: 2px solid var(--brand-amber-dark); background: var(--ink-800); }
+.protocol-card.rule .num { color: var(--text-muted); }
+.protocol-card.rule .principle { font-size: 15px; line-height: 23px; }
+.detail-notes { margin: 0 0 var(--s-lg); padding: var(--s-md) var(--s-lg); background: var(--ink-800); border: var(--line); border-radius: var(--r-sm); }
+.detail-notes .k { font: 600 11px/16px var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); }
+.detail-notes .v { white-space: pre-line; color: var(--ink-ink); font-size: 13px; line-height: 20px; margin-top: 6px; }
 .overlay { position: fixed; inset: 0; background: rgba(11,11,15,.45); z-index: 60; display: flex; align-items: center; justify-content: center; padding: var(--s-lg); }
 .modal { width: min(720px, 100%); max-height: 90vh; overflow: auto; background: #fff; border: var(--line); border-top: 2px solid var(--brand-amber-dark); border-radius: var(--r-md); padding: var(--s-xl); }
 .modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--s-lg); }

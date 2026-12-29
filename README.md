@@ -2,11 +2,37 @@
 
 A personal Google ADK chat agent that tracks your goals in **Google Sheets** using the
 10 protocols from the **"Goal Strategy - Field Guide for Builders 2027"** field guide
-(@KonWrites, cards in `C:\Users\CORE i5\Pictures\2027 Goal`).
+(@KonWrites, cards in `C:\Users\CORE i5\Pictures\2027 Goal`) plus the 10 business
+operating rules from Hormozi's "10 Rules to Win in Business" you supplied.
 
 Run it locally as a chat agent (ADK Web UI or CLI). It reads/writes a Google Sheet
 (Goals / Milestones / Checkins tabs) and falls back to a local `data/goals.json` until
 Sheets credentials are supplied.
+
+## Loaded plan: HHD 90-Day Plan to R50,000 a Month (11 Jan - 10 Apr 2027)
+
+The plan from `plans/hhd-90-day-plan-2027.pdf` (prepared for Thabo Motsumi, 29 Dec 2026)
+and the daily planner `plans/hhd-90-day-planner-daily.csv` are loaded into the Sheet:
+
+| Goal | Outcome | Due | Milestones |
+|---|---|---|---|
+| `G001` R50,000 gross in month 3 | R50,000 gross revenue in month 3 for Happy Hunter Digital | 2027-04-10 | 16 (13 weekly steps + Month 1 R15,000 / Month 2 R30,000 / Month 3 R50,000) |
+| `G002` 6 new monthly retainers | Sign 6 new monthly retainers by 10 April 2027 | 2027-04-10 | 3 (Triple 4 retainer by 2027-02-10; 3 new in Month 2 by 2027-03-10; 3 new in Month 3 by 2027-04-10) |
+| `G003` 780 contacts in 13 weeks | 780 outreach contacts at 60 a week / 12 a working day | 2027-04-10 | 3 (Weeks 1-4: 240 by 2027-02-05; Weeks 5-8: 480 by 2027-03-05; Weeks 9-13: 780 by 2027-04-09) |
+
+Each goal carries the plan's offer ladder (free health check -> R3,950 Visibility Audit ->
+monthly retainer), monthly revenue targets, year targets (R680,000), daily routine,
+marketing cadence, POPIA note and obstacles in its `notes` / `focus_block`. `why` and
+`identity` are intentionally left empty because the plan says "Because: (write your own
+reason here)". The daily planner CSV stays a tracking grid (all rows `Done=FALSE`); nothing
+was logged as a check-in.
+
+Re-run (idempotent, skips goals whose title already exists):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\load_90_day_plan.py            # dry run
+.\.venv\Scripts\python.exe scripts\load_90_day_plan.py --apply    # write to Sheet
+```
 
 ## What it does
 
@@ -21,6 +47,7 @@ Sheets credentials are supplied.
 | `daily_plan` | Pick the top active goal and build today's protocol: 2 focus blocks, hardest task first, protected focus, recovery cutoff |
 | `weekly_review` | Progress per goal, check-ins, milestones done, stalled goals, overdue, due soon, protocol prompts |
 | `protocol_guide` | Return the 10 protocols (or one) |
+| `rules_guide` | Return the 10 business rules (Hormozi, or one by number) |
 
 ### The 10 protocols encoded in the agent
 1. Choosing the hard goal - name the real outcome, drop the easy substitute
@@ -34,19 +61,35 @@ Sheets credentials are supplied.
 9. Recovery - daily cutoff, step away, protect sleep
 10. The daily protocol - two deep blocks, hardest task first, review, return tomorrow
 
+### The 10 business rules (Hormozi, supplied 29 Dec 2026)
+1. Sell to the rich - they pay better; sell expensive things to people who value them
+2. Do it in half the time - same work in half the time for twice the price
+3. Higher standards - have higher standards than your customers
+4. Pay better - pay better people better so you need fewer people
+5. Speed - the single unifying principle for winning
+6. Talk to customers - every problem is solved by talking to customers more
+7. Iterate - iterate the same thing a thousand times instead of making a thousand things
+8. Get louder - your biggest competitor is being unknown
+9. Don't be in the middle - be the best or the cheapest, not the middle
+10. Volume negates luck - do so much work it would be unreasonable not to succeed
+
+Shown in the **Protocols & rules** view and returned by `rules_guide`; the agent instruction
+tells the model to apply them to offers, pricing, outreach and delivery.
+
 ## Project layout
 
 ```
 goal-tracker-agent/
   goal_tracker/
     __init__.py      loads .env, exposes root_agent
-    agent.py         ADK Agent (model from MODEL_NAME, default gemini-3.7-flash)
-    tools.py         13 ADK tool functions
+    agent.py         ADK Agent (model from MODEL_NAME, default gemini-3.1-flash-lite)
+    tools.py         14 ADK tool functions
     tracker.py       domain logic (goals, milestones, check-ins, daily plan, weekly review)
     storage.py       JsonStore + SheetsStore (auto-selected)
-    protocols.py     the 10 protocols
-  scripts/demo.py    offline JSON-backend demo
-  tests/             unittest suite (16 tests, JSON + fake Sheets round-trip)
+    protocols.py     the 10 protocols + the 10 business rules
+  plans/             source 90-day plan PDF + daily planner CSV
+  scripts/           load_90_day_plan.py, check_sheets.py, demo.py
+  tests/             unittest suite (19 tests, JSON + fake Sheets round-trip + plan loader)
   .env.example
   requirements.txt
 ```
@@ -127,9 +170,11 @@ The built bundle is committed in `web/dist`, so no npm step is needed to run it.
   `dashboard-progress` (completion, dated bars, progress table, at-risk list). HHD's own
   design system wins over the generic Astryx theme, so the layout uses that structure with
   HHD tokens and the 2027 field-guide voice (observe, state, move; no emojis).
-- Views: Today (daily protocol, protected focus, recovery, check-in), Goals (CRUD,
-  milestones, detail), Weekly review (scorecard, stalled/overdue, identity evidence,
-  protocol prompts), The 10 protocols, and a Coach chat drawer wired to the ADK agent.
+- Views: Dashboard (cloned "Your Whole Life, One System" layout wired to live Sheet data:
+  Task Tracker = milestones, Calendar, Goals 2027, Progress Summary, Check-ins, Focus &
+  Notes), Today (daily protocol, protected focus, recovery, check-in), Goals (CRUD,
+  milestones, plan notes, detail), Weekly review, Protocols & rules, and a Coach chat
+  drawer wired to the ADK agent. `?preview=1` serves a sample snapshot with writes disabled.
 
 To rebuild the frontend after editing `web/src`:
 ```powershell
@@ -155,6 +200,7 @@ Example prompts:
 - "Add a goal: launch the 2027 content engine. Outcome: ... My identity: ..."
 - "Add a milestone to G001: first 3 paying clients, due 2027-03-31"
 - "What should I do today?"
+- "Which of my 10 business rules applies to the Triple 4 retainer offer?"
 - "Check in for G001: listed 6 targets, progress 10%, next step send 3 offers, cutoff 20:00"
 - "Weekly review"
 - "Show my active goals"

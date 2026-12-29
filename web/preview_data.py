@@ -7,7 +7,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 
 from goal_tracker.tracker import RECOVERY_REMINDER
-from goal_tracker.protocols import PROTOCOLS
+from goal_tracker.protocols import BUSINESS_RULES, PROTOCOLS, RULES_SOURCE
 
 
 def preview_bootstrap() -> dict:
@@ -106,4 +106,6 @@ def preview_bootstrap() -> dict:
         "goals": goals,
         "milestones": milestones,
         "protocols": list(PROTOCOLS),
+        "rules": list(BUSINESS_RULES),
+        "rulesSource": RULES_SOURCE,
     }

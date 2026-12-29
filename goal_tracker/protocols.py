@@ -193,8 +193,91 @@ PROTOCOLS: list[dict[str, object]] = [
 ]
 
 
+RULES_SOURCE = (
+    "Hormozi, 10 Rules to Win in Business (supplied screenshots, 29 December 2026)"
+)
+
+# The user's 10 business operating rules, transcribed from the 12 screenshots
+# in C:/Users/CORE i5/Downloads/hormozi_2026-12-29_Dhg9JjMlL0g/ (slides 01-11;
+# slide 12 was a promo card, not a rule). Kept separate from the 2027 field
+# guide protocols so coaching can cite the right source.
+BUSINESS_RULES: list[dict[str, object]] = [
+    {
+        "number": 1,
+        "name": "Sell to the rich",
+        "principle": (
+            "They pay better. Better to sell expensive things to people who value them "
+            "than cheapen yourself to people who don't."
+        ),
+    },
+    {
+        "number": 2,
+        "name": "Do it in half the time",
+        "principle": (
+            "Look at what everyone else is doing. Do it in half the time for twice the price."
+        ),
+    },
+    {
+        "number": 3,
+        "name": "Higher standards",
+        "principle": "Have higher standards than your customers. Easy to say, hard to do.",
+    },
+    {
+        "number": 4,
+        "name": "Pay better",
+        "principle": (
+            "You'll save money by paying better people better so you don't need as many people to pay."
+        ),
+    },
+    {
+        "number": 5,
+        "name": "Speed",
+        "principle": "Speed is the single unifying principle for winning.",
+    },
+    {
+        "number": 6,
+        "name": "Talk to customers",
+        "principle": "Every problem in business can be solved by talking to your customers more.",
+    },
+    {
+        "number": 7,
+        "name": "Iterate",
+        "principle": (
+            "You'll make more money iterating the same thing a thousand times "
+            "than making a thousand new things."
+        ),
+    },
+    {
+        "number": 8,
+        "name": "Get louder",
+        "principle": "Your biggest competitor is being unknown. Get louder.",
+    },
+    {
+        "number": 9,
+        "name": "Don't be in the middle",
+        "principle": (
+            "You can be the best, or you can be the cheapest. You just can't be in the middle."
+        ),
+    },
+    {
+        "number": 10,
+        "name": "Volume negates luck",
+        "principle": (
+            "Do so much work it would be unreasonable that you aren't successful."
+        ),
+    },
+]
+
+
 def protocol_lines() -> str:
     """Compact one-line-per-protocol summary for the agent instruction."""
     return "\n".join(
         f"{p['number']}. {p['name']} - {p['principle']}" for p in PROTOCOLS
+    )
+
+
+def rule_lines() -> str:
+    """Compact one-line-per-rule summary for the agent instruction."""
+    return "\n".join(
+        f"{r['number']}. {r['name']} - {r['principle']}" for r in BUSINESS_RULES
     )

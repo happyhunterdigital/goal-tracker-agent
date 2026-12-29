@@ -9,7 +9,7 @@ const NAV = [
   { id: 'today', label: 'Today', hint: 'Protocol 10' },
   { id: 'goals', label: 'Goals', hint: 'Hard goals' },
   { id: 'review', label: 'Weekly review', hint: 'Evidence' },
-  { id: 'protocols', label: 'The 10 protocols', hint: 'Field guide' },
+  { id: 'protocols', label: 'Protocols & rules', hint: 'Field guide + business rules' },
 ]
 
 const GOAL_FIELDS = [
@@ -129,7 +129,7 @@ function GoalModal({ goal, onClose, onSave, busy }) {
   const [form, setForm] = useState(() => {
     const base = {
       title: '', outcome: '', why: '', identity: '', stretch_note: '',
-      first_step: '', next_step: '', focus_block: '', due_date: '', priority: 'P1',
+      first_step: '', next_step: '', focus_block: '', due_date: '', priority: 'P1', notes: '',
     }
     if (goal) Object.assign(base, {
       title: goal.title || '', outcome: goal.outcome || '', why: goal.why || '',
@@ -137,7 +137,7 @@ function GoalModal({ goal, onClose, onSave, busy }) {
       first_step: goal.first_step || '', next_step: goal.next_step || '',
       focus_block: goal.focus_block || '', due_date: goal.due_date || '',
       priority: goal.priority || 'P2', status: goal.status || 'active',
-      progress: goal.progress ?? 0,
+      progress: goal.progress ?? 0, notes: goal.notes || '',
     })
     return base
   })
@@ -146,6 +146,7 @@ function GoalModal({ goal, onClose, onSave, busy }) {
     e.preventDefault()
     const payload = { ...form }
     if (isEdit) payload.progress = Number(form.progress)
+    else delete payload.notes
     await onSave(payload)
   }
   return (
@@ -187,6 +188,10 @@ function GoalModal({ goal, onClose, onSave, busy }) {
                 <div className="field">
                   <label htmlFor="g-progress">Progress (%)</label>
                   <input id="g-progress" type="number" min="0" max="100" value={form.progress} onChange={set('progress')} />
+                </div>
+                <div className="field full">
+                  <label htmlFor="g-notes">Plan notes</label>
+                  <textarea id="g-notes" rows="8" value={form.notes} onChange={set('notes')} />
                 </div>
               </>
             )}
@@ -242,6 +247,12 @@ function GoalDetail({ detail, onRefresh, onEdit, onAction, busy }) {
         <div><div className="k">Next step</div><div className="v">{goal.next_step || 'Not set'}</div></div>
         <div><div className="k">Protected focus</div><div className="v">{goal.focus_block || 'Not set'}</div></div>
       </div>
+      {goal.notes && (
+        <div className="detail-notes">
+          <div className="k">Plan notes</div>
+          <div className="v">{goal.notes}</div>
+        </div>
+      )}
       <div className="grid-2">
         <div>
           <div className="section-head"><h3>Milestones</h3><span className="meta">{milestones.filter((m) => m.status === 'done').length} / {milestones.length} done</span></div>
@@ -536,15 +547,17 @@ function ReviewView({ boot }) {
 }
 
 function ProtocolsView({ boot }) {
+  const rules = boot.rules || []
+  const source = boot.rulesSource || 'Hormozi, 10 Rules to Win in Business'
   return (
     <>
       <div className="page-head">
         <div>
           <div className="eyebrow">Goal Strategy / Field Guide for Builders 2027</div>
           <h1>The 10 protocols</h1>
-          <p className="lede">The rules this tracker is built around. Transcribed from your field guide cards.</p>
+          <p className="lede">The rules this tracker is built around. Transcribed from your field guide cards, plus the 10 business rules you supplied.</p>
         </div>
-        <span className="meta">10 protocols</span>
+        <span className="meta">10 protocols / 10 business rules</span>
       </div>
       <div className="protocol-grid">
         {(boot.protocols || []).map((p) => (
@@ -554,6 +567,24 @@ function ProtocolsView({ boot }) {
             <div className="principle">{p.principle}</div>
             <div className="why">{p.why}</div>
             <ol>{p.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          </div>
+        ))}
+      </div>
+
+      <div className="page-head" style={{ marginTop: 56 }}>
+        <div>
+          <div className="eyebrow">Business operating rules</div>
+          <h1>The 10 business rules</h1>
+          <p className="lede">Operating rules for offers, pricing, outreach and delivery. Source: {source}.</p>
+        </div>
+        <span className="meta">10 rules</span>
+      </div>
+      <div className="protocol-grid">
+        {rules.map((r) => (
+          <div className="protocol-card rule" key={r.number}>
+            <div className="num">{String(r.number).padStart(2, '0')}</div>
+            <h3>{r.name}</h3>
+            <div className="principle">{r.principle}</div>
           </div>
         ))}
       </div>

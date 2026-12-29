@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from goal_tracker import tools  # noqa: E402
 from goal_tracker.agent import root_agent  # noqa: E402
+from goal_tracker.protocols import RULES_SOURCE  # noqa: E402
 from goal_tracker.storage import get_store  # noqa: E402
 from goal_tracker.tracker import Tracker  # noqa: E402
 from web.preview_data import preview_bootstrap  # noqa: E402
@@ -75,6 +76,8 @@ def bootstrap(preview: bool = False) -> dict:
         "goals": tracker.list_goals(status="all"),
         "milestones": db["milestones"],
         "protocols": tracker.protocol_guide(),
+        "rules": tracker.rules_guide(),
+        "rulesSource": RULES_SOURCE,
     }
 
 
